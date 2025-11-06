@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAI 判定指南：通則與感染定義 (完整整合版) - 最終修正版</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* 核心修正：確保未激活內容隱藏 */
+        .tab-content { display: active; }
+        /* 核心修正：確保激活內容顯示 */
+        .tab-content.active { display: block; }
+
+        .tab-button.active {
+            /* Indigo-based active style */
+            border-color: #4f46e5 !important;
+            color: #4f46e5;
+            background-color: #eef2ff;
+        }
+        .tab-button {
+            /* Default style */
+            padding: 10px 16px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #4b5563;
+            border-bottom: 3px solid transparent;
+            transition: all 0.15s ease-in-out;
+            white-space: nowrap; /* Prevent wrapping in tabs */
+        }
+        /* Custom table cell style for readability */
+        .custom-td {
+            padding: 12px 16px;
+        }
+        
+        /* New Grouping Header Style */
+        .group-header {
+            font-size: 10px;
+            color: #4f46e5;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            margin-left: 8px;
+            padding-top: 4px;
+        }
+
+        /* 專門用於「其他部位感染」表格的樣式 */
+        .highlight-text {
+            font-weight: 700;
+            background-color: #fef9c3;
+            padding: 2px 4px;
+            border-radius: 3px;
+            white-space: nowrap;
+        }
+        .definition-table th, .definition-table td {
+            vertical-align: top;
+            padding: 10px;
+            border: 1px solid #e5e7eb;
+        }
+    </style>
+</head>
+
+
+    <header class="bg-white shadow sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col">
+                <div class="flex-shrink-0 pt-4 pb-2">
+                    <h1 class="text-3xl font-extrabold text-gray-900 tracking-tight">HAI 判定指南：通則與感染定義</h1>
+                    <p class="text-sm text-gray-500 mt-1">參考手冊</p>
+                </div>
+                <nav class="-mb-px flex space-x-2 sm:space-x-4 overflow-x-auto pb-2">
+                    <div class="flex flex-col border-r pr-2 border-gray-200">
+                        <span class="group-header">【通則】 核心邏輯 </span>
+                        <div class="flex">
+                            <button class="tab-button active" data-tab="time_attribution">時間與歸因</button>
+                            <button class="tab-button" data-tab="device_location">導管與病房判定</button>
+                            <button class="tab-button" data-tab="microbe_logic">微生物精確判定</button>
+                            <button class="tab-button" data-tab="summary_check">系統邏輯總覽</button>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col border-r pr-2 border-gray-200">
+                        <span class="group-header">【感染定義】 </span>
+                        <div class="flex">
+                            <button class="tab-button" data-tab="bsi_detail">血流感染 BSI</button>
+                            <button class="tab-button" data-tab="pneu_detail">肺炎 PNEU</button>
+                            <button class="tab-button" data-tab="uti_detail">泌尿道感染 UTI</button>
+                            <button class="tab-button" data-tab="ssi_detail">手術部位 SSI</button>
+                            <button class="tab-button" data-tab="other_detail">其他部位感染</button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col">
+                        <span class="group-header text-red-600">【總覽】</span>
+                        <div class="flex">
+                            <button class="tab-button font-bold text-red-600 hover:text-red-800" data-tab="network_map">關係圖</button>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+
+        <div id="time_attribution" class="tab-content active bg-white p-6 shadow-xl rounded-lg mb-8 ring-1 ring-gray-100">
+            <h2 class="text-2xl font-bold text-indigo-700 mb-6 border-b pb-3"> 核心時間與重複感染邏輯 (DOE / RIT)</h2>
+            
+            <p class="text-gray-700 mb-6 border-l-4 border-indigo-400 pl-4 py-2 bg-indigo-50">
+                系統偵測的基礎：必須先正確確立感染的<strong>時間點 (DOE)</strong>，才能進行後續的歸因和通報。
+            </p>
+
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-indigo-100">
+                        <tr>
+                            <th class="px-4 py-3 text-left text-sm font-bold text-indigo-800 uppercase tracking-wider">概念</th>
+                            <th class="px-4 py-3 text-left text-sm font-bold text-indigo-800 uppercase tracking-wider">專業定義 (ICP 條文依據)</th>
+                            <th class="px-4 py-3 text-left text-sm font-bold text-indigo-800 uppercase tracking-wider">系統邏輯 (如何執行)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200 text-sm text-gray-700">
+                        <tr>
+                            <td class="custom-td font-semibold">感染日期 (DOE)</td>
+                            <td class="custom-td">任一要素出現時，檢查IWP內是否都有該感染部位的所有要素，若都滿足時，<strong>DOE為IWP內最早出現要素的日期</strong>。</td>
+                            <td class="custom-td">系統必須將其標記為<strong>警示日期</strong>，是所有時間窗計算的起點。</td>
+                        </tr>
+                        <tr>
+                            <td class="custom-td font-semibold">入院時已發生 (POA)</td>
+                            <td class="custom-td">該感染在入院時即已存在或處於潛伏期（即社區感染）。</td>
+                            <td class="custom-td">排除條件：檢查 DOE 是否落在<strong>住院 2 天內 (HD ≤ 2)</strong>，若符合則不計入 HAI。</td>
+                        </tr>
+                        <tr>
+                            <td class="custom-td font-semibold">感染收案期 (IWP)</td>
+                            <td class="custom-td">用於尋找所有準則要素的時間範圍。標準為 <strong>7 天</strong> (DOE 前後 3 天)。</td>
+                            <td class="custom-td">特例：心內膜炎 (CVS-ENDO) 的 IWP 擴大至 <strong>21 天</strong>。</td>
+                        </tr>
+                        <tr>
+                            <td class="custom-td font-semibold">重複感染期 (RIT)</td>
+                            <td class="custom-td">用於抑制相同部位重複通報的時間窗。標準為 <strong>14 天</strong> (從 DOE 算起)。</td>
+                            <td class="custom-td">抑制警示：RIT 期間相同部位的事件，系統必須抑制新 HAI 警示，並將新病原體<strong>增列至原事件</strong>。</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="device_location" class="tab-content bg-white p-6 shadow-xl rounded-lg mb-8 ring-1 ring-gray-100">
+            <h2 class="text-2xl font-bold text-indigo-700 mb-6 border-b pb-3"> 導管與感染病房判定邏輯</h2>
+            
+            <p class="text-gray-700 mb-6">此模組確保裝置相關感染的正確歸因 (CLABSI, CAUTI)，以及將 HAI 正確計入負責單位 (感染病房)。</p>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="p-4 bg-indigo-50 rounded-lg border border-indigo-200">
+                    <h3 class="text-xl font-bold text-indigo-800 mb-3 border-b border-indigo-300 pb-2">導管相關性判定</h3>
+                    <ul class="space-y-3 text-sm text-gray-700">
+                        <li class="p-2 bg-white shadow-sm border-l-4 border-indigo-600">
+                            <span class="font-semibold">導管存在日：</span> 裝置必須持續使用超過2個日曆日，且在 DOE 當天或前一天<strong>持續置於</strong>病患體內。
+                        </li>
+                        <li class="p-2 bg-white shadow-sm border-l-4 border-indigo-600">
+                            <span class="font-semibold">移除後歸因 (CLABSI)：</span> 中心導管移除後 <strong>Day 2 內</strong>成立的 BSI，仍可歸因於該導管。
+                        </li>
+                        <li class="p-2 bg-white shadow-sm border-l-4 border-indigo-600">
+                            <span class="font-semibold">CAUTI 裝置：</span> 僅限<strong>留置導尿管</strong>或<strong>恥骨上導尿管</strong>。系統需排除<strong>非留置性裝置</strong>。
+                        </li>
+                        <li class="p-2 bg-white shadow-sm border-l-4 border-indigo-600">
+                            <span class="font-semibold">CLABSI 歸因：</span> 必須優先進行<strong>續發性 BSI 排除檢查</strong>。只有當 BSI 無法被歸因到其他部位，且中心導管存在，才成立 <strong>CLABSI</strong>。
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="p-4 bg-indigo-50 rounded-lg border border-indigo-200">
+                    <h3 class="text-xl font-bold text-indigo-800 mb-3 border-b border-indigo-300 pb-2">感染病房判定 (轉床歸因) - 概要</h3>
+                    <p class="text-xs text-red-700 font-semibold mb-3 border-b border-red-300 pb-2">（已根據「入住滿 2 個日曆日」核心原則修正）</p>
+                    <ul class="space-y-3 text-sm text-gray-700">
+                        <li class="p-2 bg-white shadow-sm border-l-4 border-red-600">
+                            <span class="font-semibold">判定基準日：</span> 以 <strong>感染日期 (DOE) 當日</strong> 病人所住的病房為起點。
+                        </li>
+                        <li class="p-2 bg-white shadow-sm border-l-4 border-red-600">
+                            <span class="font-semibold">核心歸因原則 (連續入住)：</span> 該病房必須在 DOE 前，已<strong>連續入住</strong> <strong>滿 2 個日曆日</strong> (即 HD > 2)。
+                        </li>
+                        <li class="p-2 bg-white shadow-sm border-l-4 border-red-600">
+                            <span class="font-semibold">不符條件處理：</span> 若該病房未入住滿 2 個日曆日 (即 HD ≤ 2)，則<strong>向上歸算</strong>至轉入該病房前的<strong>上一個病房</strong>作為感染單位。
+                        </li>
+                        <li class="p-2 bg-white shadow-sm border-l-4 border-red-600">
+                            <span class="font-semibold">門診或非住院排除：</span> 若追溯單位是<strong>門診或非住院病房</strong>，系統需繼續向上追溯至<strong>前一個住院病房</strong>作為最終歸因單位。
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h3 class="text-xl font-bold text-indigo-800 mb-3 mt-4 border-b border-indigo-300 pb-2">最終定案：感染病房歸因 (轉床邏輯)</h3>
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-red-100">
+                        <tr>
+                            <th class="px-4 py-3 text-left text-sm font-bold text-red-800 uppercase tracking-wider">歸因原則</th>
+                            <th class="px-4 py-3 text-left text-sm font-bold text-red-800 uppercase tracking-wider">判定標準</th>
+                            <th class="px-4 py-3 text-left text-sm font-bold text-red-800 uppercase tracking-wider">系統執行指令</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200 text-sm text-gray-700">
+                        <tr>
+                            <td class="custom-td font-semibold">判定基準日</td>
+                            <td class="custom-td">以 <strong>感染日期 (DOE) 當日</strong> 病人所住的病房為起點。</td>
+                            <td class="custom-td">啟動歸因追溯檢查。</td>
+                        </tr>
+                        <tr>
+                            <td class="custom-td font-semibold text-red-700">核心歸因 (連續入住)</td>
+                            <td class="custom-td">該病房在 DOE 前，已<strong>連續入住</strong> <strong>滿 2 個日曆日 (HD > 2)</strong>。</td>
+                            <td class="custom-td">若符合，<strong>直接歸因</strong>給該病房。</td>
+                        </tr>
+                        <tr>
+                            <td class="custom-td font-semibold">轉床追溯</td>
+                            <td class="custom-td">若不符合核心歸因 (HD ≤ 2)，則<strong>向上追溯</strong>至轉入該病房前的<strong>上一個住院病房</strong>。</td>
+                            <td class="custom-td">持續追溯直到找到 <strong>HD > 2</strong> 的住院病房，或直至入院日。</td>
+                        </tr>
+                        <tr>
+                            <td class="custom-td font-semibold">門診排除</td>
+                            <td class="custom-td">若追溯單位是<strong>門診或非住院病房</strong>。</td>
+                            <td class="custom-td">弱勢SSI，系統需<strong>繼續向上追溯</strong>至前一個<strong>住院病房</strong>作為最終歸因單位。</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="microbe_logic" class="tab-content bg-white p-6 shadow-xl rounded-lg mb-8 ring-1 ring-gray-100">
+            <h2 class="text-2xl font-bold text-indigo-700 mb-6 border-b pb-3"> 微生物精確判定：排除與匹配邏輯</h2>
+            <p class="text-gray-700 mb-6">此模組確保微生物學證據的有效性。系統必須執行<strong>排除、歸因、匹配</strong>三項核心邏輯。</p>
+
+            <div class="p-4 mb-6 bg-yellow-50 rounded-lg border border-yellow-200">
+                <h3 class="text-lg font-bold text-yellow-800 mb-2">微生物證據的基礎類型 (NHSN 依據)</h3>
+                <ul class="list-disc list-inside text-sm text-gray-700 space-y-1">
+                    <li><span class="font-semibold">培養基礎 (Culture-based)：</span>例如血液或尿液的細菌培養結果。</li>
+                    <li><span class="font-semibold">非培養基礎 (Non-culture based)：</span>例如 PCR 檢測、抗原檢測等，必須是為了臨床診斷或治療目的**而執行，排除主動監測培養 (ASC/AST)。</li>
+                </ul>
+            </div>
+
+            <div class="mb-6 flex flex-col sm:flex-row items-center space-y-3 sm:space-y-0 sm:space-x-4 p-4 bg-gray-100 rounded-lg">
+                <label for="microbe-filter" class="text-sm font-semibold text-gray-700 whitespace-nowrap">點擊篩選：檢視不同部位的特殊排除規則</label>
+                <select id="microbe-filter" class="mt-1 block w-full sm:w-64 pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md shadow-sm">
+                    <option value="all">全清單：所有排除與歸因原則</option>
+                    <option value="primary_bsi">血液感染 (Primary BSI) 不可收案清單</option>
+                    <option value="rti">呼吸道感染 (RTI/PNEU) 特殊排除</option>
+                    <option value="systemic">任何部位皆排除的系統性感染</option>
+                </select>
+            </div>
+
+            <div id="microbe-tables">
+                
+                <div class="microbe-section" data-category="all" id="microbe-matching-section">
+                    <h3 class="text-xl font-bold text-gray-800 mb-3 mt-6"> 續發性 BSI微生物匹配原則 (Matching Logic)</h3>
+                    <p class="text-sm text-gray-600 mb-4">目標是將 BSI 歸因到原發部位，從而排除 CLABSI。</p>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200 mb-6">
+                            <thead class="bg-blue-50">
+                                <tr>
+                                    <th class="px-4 py-3 text-left text-xs font-bold text-blue-600 uppercase tracking-wider">歸因邏輯</th>
+                                    <th class="px-4 py-3 text-left text-xs font-bold text-blue-600 uppercase tracking-wider">匹配要求 (Matching)</th>
+                                    <th class="px-4 py-3 text-left text-xs font-bold text-blue-600 uppercase tracking-wider">系統執行指令</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200 text-sm text-gray-700">
+                                <tr>
+                                    <td class="custom-td font-semibold">標準匹配</td>
+                                    <td class="custom-td">血液病原體須與原發部位公認病原體種類精確一致。</td>
+                                    <td class="custom-td">系統執行續發性血流感染可歸因期 (DOE+13天) 檢查與微生物精確字串比對。</td>
+                                </tr>
+                                <tr>
+                                    <td class="custom-td font-semibold">常見共生菌排除</td>
+                                    <td class="custom-td">若原發部位分離出的是常見共生菌，則 <strong>不能 </strong>成立續發性 BSI。</td>
+                                    <td class="custom-td">系統需檢查共生菌清單，若符合則強制排除歸因。</td>
+                                </tr>
+                                <tr>
+                                    <td class="custom-td font-semibold">CVS-ENDO 特殊</td>
+                                    <td class="custom-td"><p class="italic"><strong>S.aureus</strong></p>BSI 可被歸因於成立的心內膜炎 (CVS-ENDO)。</td>
+                                    <td class="custom-td">優先進行檢查：<strong><p class="italic">S. aureus</p></strong>BSI 應優先歸因於 CVS-ENDO，不視為 CLABSI。</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="microbe-section" data-category="all" id="microbe-exclusion-section">
+                    <h3 class="text-xl font-bold text-gray-800 mb-3 mt-6"> HAI 判定病原體特殊排除清單 (依部位/系統)</h3>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-red-50">
+                                <tr>
+                                    <th class="px-3 py-3 text-left text-xs font-bold text-red-600 uppercase tracking-wider">排除類別 (篩選依據)</th>
+                                    <th class="px-3 py-3 text-left text-xs font-bold text-red-600 uppercase tracking-wider">排除微生物 (Microorganisms Excluded)</th>
+                                    <th class="px-3 py-3 text-left text-xs font-bold text-red-600 uppercase tracking-wider">排除範圍與系統邏輯</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200 text-sm text-gray-700" id="microbe-exclusion-list">
+                                <tr data-category="systemic">
+                                    <td class="custom-td font-semibold">系統性真菌/寄生蟲</td>
+                                    <td class="custom-td"><i>Pneumocystis</i> spp. (肺孢子蟲), <i>Histoplasma</i> spp.,<i>Cryptococcus</i> spp., 等。</td>
+                                    <td class="custom-td">排除於任何 HAI 範圍。推定為 CAI 或潛伏期再復發。</td>
+                                </tr>
+                                <tr data-category="primary_bsi">
+                                    <td class="custom-td font-semibold">原發性 BSI 排除 (腸道傾向)</td>
+                                    <td class="custom-td"><strong><i>Salmonella spp.</i>, <i>C. difficile, Yersinia</i> spp., <i>Shigella</i> spp., 等腸道病原體。</td>
+                                    <td class="custom-td">不可通報為原發性 BSI (LCBI/CLABSI)。系統應導向續發性歸因。</td>
+                                </tr>
+                                <tr data-category="primary_bsi">
+                                    <td class="custom-td font-semibold">新生兒 CLABSI 例外</td>
+                                    <td class="custom-td">B 群鏈球菌 (Group B <i>Streptococcus</i>)。</td>
+                                    <td class="custom-td">出生後 6 天內由血液檢出者，不可通報為 CLABSI。</td>
+                                </tr>
+                                <tr data-category="rti">
+                                    <td class="custom-td font-semibold">呼吸道感染 (RTI) 特殊排除</td>
+                                    <td class="custom-td"><i>Enterococcus</i> spp.。</td>
+                                    <td class="custom-td">在 PNEU/LRI 中視為定殖菌，其微生物證據無效，無法成立 RTI HAI。</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="summary_check" class="tab-content bg-white p-6 shadow-xl rounded-lg mb-8 ring-1 ring-gray-100">
+            <h2 class="text-2xl font-bold text-indigo-700 mb-6 border-b pb-3"> 系統邏輯總覽 (Placeholder)</h2>
+            <p class="text-gray-700 mb-6">此頁面總結了不同感染部位的<strong>偵測時間窗</strong>和<strong>重複通報抑制期</strong>，以及最終邏輯的檢查重點。</p>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="p-4 bg-gray-50 rounded-lg border">
+                    <h3 class="text-xl font-bold text-gray-800 mb-3 border-b pb-2">核心時間窗參數總覽</h3>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-indigo-100">
+                                <tr>
+                                    <th class="px-4 py-3 text-left text-xs font-bold text-indigo-800 uppercase tracking-wider">邏輯類型</th>
+                                    <th class="px-4 py-3 text-left text-xs font-bold text-indigo-800 uppercase tracking-wider">標準時間窗</th>
+                                    <th class="px-4 py-3 text-left text-xs font-bold text-indigo-800 uppercase tracking-wider">特殊案例</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200 text-sm text-gray-700">
+                                <tr>
+                                    <td class="custom-td font-semibold">感染收案期 (IWP)</td>
+                                    <td class="custom-td"><strong>7 天</strong> (DOE 前後 3 天)</td>
+                                    <td class="custom-td">CVS-ENDO：<strong>21 天</strong></td>
+                                </tr>
+                                <tr>
+                                    <td class="custom-td font-semibold">重複感染期 (RIT)</td>
+                                    <td class="custom-td"><strong>14 天</strong> (從 DOE 算起)</td>
+                                    <td class="custom-td">CVS-ENDO：<strong>該次住院期間</strong></td>
+                                </tr>
+                                <tr>
+                                    <td class="custom-td font-semibold">續發性 BSI 可歸因期</td>
+                                    <td class="custom-td"><strong>DOE + 7 天</strong></td>
+                                    <td class="custom-td">S. aureus BSI 可歸因於 CVS-ENDO</td>
+                                </tr>
+                                <tr>
+                                    <td class="custom-td font-semibold">入院時發生 (POA) 排除</td>
+                                    <td class="custom-td"><strong>HD ≤ 2 天</strong></td>
+                                    <td class="custom-td">無 (普世規則)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="mt-6 p-2 bg-white rounded-lg border border-gray-200">
+                        <h4 class="text-sm font-semibold text-gray-600 mb-2">核心時間窗長度總覽 (對比)</h4>
+                        <table class="min-w-full divide-y divide-gray-200 text-sm">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-3 py-2 text-left text-xs font-bold text-gray-600 uppercase">邏輯類型</th>
+                                    <th class="px-3 py-2 text-left text-xs font-bold text-gray-600 uppercase">長度 (天)</th>
+                                    <th class="px-3 py-2 text-left text-xs font-bold text-gray-600 uppercase">備註</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-100">
+                                <tr>
+                                    <td class="px-3 py-2 font-medium">標準 IWP (感染收案期)</td>
+                                    <td class="px-3 py-2 text-indigo-600 font-bold">7</td>
+                                    <td class="px-3 py-2">DOE前後各3天</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-2 font-medium">續發性 BSI 可歸因期</td>
+                                    <td class="px-3 py-2 text-green-600 font-bold">7</td>
+                                    <td class="px-3 py-2">從原發部位DOE算起+7天</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-2 font-medium">標準 RIT (重複感染期)</td>
+                                    <td class="px-3 py-2 text-yellow-600 font-bold">14</td>
+                                    <td class="px-3 py-2">從DOE算起14天內同部位不重複通報</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-2 font-medium">CVS-ENDO IWP (特例)</td>
+                                    <td class="px-3 py-2 text-red-600 font-bold">21</td>
+                                    <td class="px-3 py-2">心內膜炎獨有之擴大收案期</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="p-4 bg-gray-50 rounded-lg border">
+                    <h3 class="text-xl font-bold text-gray-800 mb-3 border-b pb-2">HAI 判定七大邏輯流程與時間軸</h3>
+                    
+                    <p class="text-sm text-gray-600 mb-3">以下是系統從警示觸發到最終通報的<strong>七個連續邏輯關卡</strong>，確保判定順序的正確性：</p>
+
+                    <ol class="list-decimal list-inside space-y-3 text-sm text-gray-700 font-medium">
+                        <li class="p-2 bg-indigo-100 rounded shadow-md border-l-4 border-indigo-600">
+                            <strong>邏輯關卡 1：初始時間確立</strong>
+                            <p class="ml-2 mt-1 text-xs text-gray-600">決定 <strong>感染日期 (DOE)</strong> 及該事件的<strong>感染收案期 (IWP)</strong>。</p>
+                        </li>
+                        <li class="p-2 bg-red-100 rounded shadow-md border-l-4 border-red-600">
+                            <strong>邏輯關卡 2：POA 排除</strong>
+                            <p class="ml-2 mt-1 text-xs text-gray-600">檢查 DOE 是否在 <strong>HD ≤ 2 天</strong>。若符合，<strong>強制排除通報</strong>，判定為 CAI。</p>
+                        </li>
+                        <li class="p-2 bg-yellow-100 rounded shadow-md border-l-4 border-yellow-600">
+                            <strong>邏輯關卡 3：準則要素檢查</strong>
+                            <p class="ml-2 mt-1 text-xs text-gray-600">在 IWP 內檢查<strong>所有</strong>臨床/實驗室準則是否滿足。若未滿足，警示結束。</p>
+                        </li>
+                        <li class="p-2 bg-red-100 rounded shadow-md border-l-4 border-red-600">
+                            <strong>邏輯關卡 4：RIT 排除</strong>
+                            <p class="ml-2 mt-1 text-xs text-gray-600">檢查事件是否落在<strong>同部位</strong>前一個 HAI 的 <strong>14 天 RIT</strong> 內。若符合，<strong>不產生新事件</strong>，僅增列病原體。</p>
+                        </li>
+                        <li class="p-2 bg-red-100 rounded shadow-md border-l-4 border-red-600">
+                            <strong>邏輯關卡 5：微生物排除優先級</strong>
+                            <p class="ml-2 mt-1 text-xs text-gray-600">優先排除 <strong>BSI 不可收案清單</strong> (如 Salmonella) 和<strong>部位特定排除菌</strong> (如 RTI 的 Enterococcus spp.)。若符合排除，警示結束。</p>
+                        </li>
+                        <li class="p-2 bg-blue-100 rounded shadow-md border-l-4 border-blue-600">
+                            <strong>邏輯關卡 6：裝置與續發性歸因</strong>
+                            <p class="ml-2 mt-1 text-xs text-gray-600">
+                                檢查導管存在日。若為 BSI，執行 <strong>DOE + 7 天續發性匹配</strong>，若<strong>失敗</strong>且導管存在，則判定為 CLABSI。
+                                <br>特例：若有 CVS-ENDO 成立，<strong>S. aureus BSI 優先歸因於 CVS-ENDO</strong>。
+                            </p>
+                        </li>
+                        <li class="p-2 bg-green-100 rounded shadow-md border-l-4 border-green-600">
+                            <strong>邏輯關卡 7：感染病房確認與通報</strong>
+                            <p class="ml-2 mt-1 text-xs text-gray-600">歸因至 DOE 當天的 <strong>最後一個住院單位</strong>。若通過所有關卡，<strong>正式通報 HAI 事件</strong>。</p>
+                        </li>
+                    </ol>
+
+                    <h4 class="text-lg font-semibold text-indigo-700 mt-6 mb-2 border-t pt-4">業務執行 Checkpoint (關鍵邏輯總結)</h4>
+                    <div class="space-y-3 text-gray-700 text-sm">
+                        <p class="p-2 bg-green-50 border-l-4 border-green-500 rounded">
+                            <span class="font-semibold text-green-700">檢查點 A：</span> 導管必須在 <strong>DOE 或 DOE-1 存在</strong>，才能成立裝置相關感染 (CLABSI/CAUTI)。
+                        </p>
+                        <p class="p-2 bg-green-50 border-l-4 border-green-500 rounded">
+                            <span class="font-semibold text-green-700">檢查點 B ：</span> 感染病房歸因必須確認病患在 <strong>DOE 前已連續入住該單位</strong> <strong>滿 2 個日曆日</strong>。
+                        </p>
+                        <p class="p-2 bg-green-50 border-l-4 border-green-500 rounded">
+                            <span class="font-semibold text-green-700">檢查點 C：</span> <strong>S. aureus BSI</strong> 應<strong>優先歸因於心內膜炎 (CVS-ENDO)</strong>，這是一個強烈的歸因特例，以避免錯誤歸因 CLABSI。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div id="bsi_detail" class="tab-content bg-white p-6 shadow-xl rounded-lg mb-8 ring-1 ring-gray-100">
+            <h1 class="text-3xl font-bold mb-6 text-gray-800">血流感染 (BSI) - 監測定義</h1>
+		   <h3 class="text-xl font-bold text-indigo-800 mb-3 border-b border-indigo-300 pb-2">A. 檢驗證實之血流感染 (LCBI) 判定最終邏輯</h3>
+            <p class="text-gray-700 mb-4">LCBI 是所有<strong>非續發性</strong>血流感染的預設總稱，其確診必須滿足<strong>臨床症狀</strong>與<strong>微生物證據</strong>。</p>
+
+            <h4 class="text-lg font-bold text-indigo-800 mb-2">1. LCBI 微生物證據與採檢標準 (排除污染)</h4>
+            <div class="overflow-x-auto mb-6">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-indigo-100">
+                        <tr>
+                            <th class="px-4 py-2 text-left text-xs font-bold text-indigo-800 uppercase tracking-wider">菌種類型</th>
+                            <th class="px-4 py-2 text-left text-xs font-bold text-indigo-800 uppercase tracking-wider">確診最低陽性報告</th>
+                            <th class="px-4 py-2 text-left text-xs font-bold text-indigo-800 uppercase tracking-wider">採檢/時間要求 (必須滿足任一)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200 text-sm text-gray-700">
+                        <tr>
+                            <td class="px-4 py-2 font-semibold">非常見微生物 (Non-Commensals)</td>
+                            <td class="px-4 py-2">至少 <strong>1 份</strong> 血液培養陽性。</td>
+                            <td class="px-4 py-2">無特殊採集要求。</td>
+                        </tr>
+                        <tr>
+                            <td class="px-4 py-2 font-semibold text-red-700">常見微生物 (Common Commensals)</td>
+                            <td class="px-4 py-2">至少 <strong>2 份</strong> 血液培養陽性報告。</td>
+                            <td class="px-4 py-2">1. 採檢時間在<strong>不同時間</strong>（當日或隔日）。<strong>或</strong> 2. 來自<strong>不同檢體部位</strong>的兩套報告。<br>（單次陽性一律視為<strong>污染</strong>，不可成立 LCBI）</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+ 	<div class="microbe-section" data-category="all">
+                <h5 class="text-xl font-bold text-gray-800 mb-3 mt-6">   LCBI 血液常見微生物清單 (Common Commensals)</h5>
+                    <p class="text-sm text-gray-600 mb-4">這些病原體常見於皮膚，故需<strong>至少 2 份</strong>陽性血液培養才能成立 LCBI，否則一律視為<strong>污染</strong>。</p>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-green-50">
+                                <tr>
+                                    <th class="px-4 py-3 text-left text-xs font-bold text-green-700 uppercase tracking-wider" style="width: 30%;">菌種分類</th>
+                                    <th class="px-4 py-3 text-left text-xs font-bold text-green-700 uppercase tracking-wider">主要病原體名稱</th>
+                                    <th class="px-4 py-3 text-left text-xs font-bold text-green-700 uppercase tracking-wider">LCBI 判定門檻</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200 text-sm text-gray-700">
+                                <tr>
+                                    <td class="custom-td font-semibold">革蘭氏陽性球菌</td>
+                                    <td class="custom-td">凝固酶陰性葡萄球菌 (CoNS)：如 <em>S. epidermidis, S. hominis, S. warneri 等。</td>
+                                    <td class="custom-td" rowspan="4"><strong>必須</strong> ≥ <strong>2 份</strong> 陽性血液培養報告。</td>
+                                </tr>
+                                <tr>
+                                    <td class="custom-td font-semibold">革蘭氏陽性桿菌</td>
+                                    <td class="custom-td"><em>Corynebacterium spp. , <em>Bacillus spp. ,<em> Propionibacterium spp.</td>
+                                </tr>
+                                <tr>
+                                    <td class="custom-td font-semibold">口腔/其他菌群</td>
+                                    <td class="custom-td">草綠色鏈球菌 (Viridans group <em>streptococci), <em>Micrococcus spp., Aerococcus spp.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="microbe-section" data-category="all">
+                    <h5 class="text-xl font-bold text-gray-800 mb-3 mt-6">   MBI 微生物清單 (MBI Organisms)</h5>
+                    <p class="text-sm text-gray-600 mb-4">這些病原體常見於腸道，當<strong>搭配高風險因子</strong> (如ANC &lt; 500或腹瀉) 時，可歸因於黏膜屏障損傷 BSI (MBI-LCBI)。</p>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-yellow-100">
+                                <tr>
+                                    <th class="px-4 py-3 text-left text-xs font-bold text-yellow-800 uppercase tracking-wider" style="width: 30%;">菌種分類</th>
+                                    <th class="px-4 py-3 text-left text-xs font-bold text-yellow-800 uppercase tracking-wider">主要病原體名稱</th>
+                                    <th class="px-4 py-3 text-left text-xs font-bold text-yellow-800 uppercase tracking-wider">MBI 成立條件</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200 text-sm text-gray-700">
+                                <tr>
+                                    <td class="custom-td font-semibold">腸道革蘭氏陰性菌</td>
+                                    <td class="custom-td"> <i>E. coli, K. pneumoniae, P. aeruginosa, Klebsiella</i> spp.,<i>Enterobacter</i> spp. 等。</td>
+                                    <td class="custom-td" rowspan="4"><strong>必須</strong>符合 <strong>MBI 臨床風險因子</strong> (GVHD, 腹瀉, ANC &lt; 500)。</td>
+                                </tr>
+                                <tr>
+                                    <td class="custom-td font-semibold">腸道革蘭氏陽性菌</td>
+                                    <td class="custom-td"><strong>腸球菌屬 (<i>Enterococcus</i> spp.)</strong> (排除新生兒 B 群鏈球菌、屎腸球菌、糞腸球菌)</td>
+                                </tr>
+                                <tr>
+                                    <td class="custom-td font-semibold">厭氧菌</td>
+                                    <td class="custom-td"><i>Bacteroides fragilis</i> 等。</td>
+                                </tr>
+                                <tr>
+                                    <td class="custom-td font-semibold">真菌類</td>
+                                    <td class="custom-td"<strong><i>Candida </i>spp.</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-2 text-sm text-gray-700">
+                <div class="font-medium text-gray-800"><em>Abiotrophia</em></div>
+                <div class="font-medium text-gray-800"><em>Alistipes</em></div>
+                <div class="font-medium text-gray-800"><em>Alloscardovia</em></div>
+                <div class="font-medium text-gray-800"><em>Anaerobiospirillum</em></div>
+                <div class="font-medium text-gray-800"><em>Anaerococcus</em></div>
+                <div class="font-medium text-gray-800"><em>Anaerorhabdus</em></div>
+                <div class="font-medium text-gray-800"><em>Arcobacter</em></div>
+                <div class="font-medium text-gray-800"><em>Atopobium</em></div>
+                <div class="font-medium text-gray-800"><em>Averyella</em> <span class="text-red-500 font-semibold">(+E)</span></div>
+                <div class="font-medium text-gray-800"><em>Bacteroides</em></div>
+                <div class="font-medium text-gray-800"><em>Bifidobacterium</em></div>
+                <div class="font-medium text-gray-800"><em>Bilophila</em></div>
+                <div class="font-medium text-gray-800"><em>Blautia</em></div>
+                <div class="font-medium text-gray-800"><em>Buttiauxella</em> <span class="text-red-500 font-semibold">(E)</span></div>
+                <div class="font-medium text-gray-800"><em>Campylobacter</em></div>
+                <div class="font-medium text-gray-800"><em>Candida</em></div>
+                <div class="font-medium text-gray-800"><em>Capnocytophaga</em></div>
+                <div class="font-medium text-gray-800"><em>CDC Enteric Group 58</em> <span class="text-red-500 font-semibold">(+E)</span></div>
+                <div class="font-medium text-gray-800"><em>Cedecea</em> <span class="text-red-500 font-semibold">(E)</span></div>
+                <div class="font-medium text-gray-800"><em>Citrobacter</em> <span class="text-red-500 font-semibold">(E)</span></div>
+                <div class="font-medium text-gray-800"><em>Clostridium</em></div>
+                <div class="font-medium text-gray-800"><em>Collinsella</em></div>
+                <div class="font-medium text-gray-800"><em>Cronobacter</em> <span class="text-red-500 font-semibold">(+E)</span></div>
+                <div class="font-medium text-gray-800"><em>Dialister</em></div>
+                <div class="font-medium text-gray-800"><em>Dichelobacter</em></div>
+                <div class="font-medium text-gray-800"><em>Edwardsiella</em> <span class="text-red-500 font-semibold">(E)</span></div>
+                <div class="font-medium text-gray-800"><em>Eggerthella</em></div>
+                <div class="font-medium text-gray-800"><em>Eggerthia</em></div>
+                <div class="font-medium text-gray-800"><em>Enterobacter</em> <span class="text-red-500 font-semibold">(E)</span></div>
+                <div class="font-medium text-gray-800"><em>Enterococcus</em></div>
+                <div class="font-medium text-gray-800"><em>Escherichia</em> <span class="text-red-500 font-semibold">(E)</span></div>
+                <div class="font-medium text-gray-800"><em>Eubacterium</em></div>
+                <div class="font-medium text-gray-800"><em>Ewingella</em> <span class="text-red-500 font-semibold">(E)</span></div>
+                <div class="font-medium text-gray-800"><em>Faecalibacterium</em></div>
+                <div class="font-medium text-gray-800"><em>Filifactor</em></div>
+                <div class="font-medium text-gray-800"><em>Finegoldia</em></div>
+                <div class="font-medium text-gray-800"><em>Flavonifractor</em></div>
+                <div class="font-medium text-gray-800"><em>Fusobacterium</em></div>
+                <div class="font-medium text-gray-800"><em>Gemella</em></div>
+                <div class="font-medium text-gray-800"><em>Geotrichum</em></div>
+                <div class="font-medium text-gray-800"><em>Granulicatella</em></div>
+                <div class="font-medium text-gray-800"><em>Hafnia</em> <span class="text-red-500 font-semibold">(E)</span></div>
+                <div class="font-medium text-gray-800"><em>Helcococcus</em></div>
+                <div class="font-medium text-gray-800"><em>Helicobacter</em></div>
+                <div class="font-medium text-gray-800"><em>Klebsiella</em> <span class="text-red-500 font-semibold">(E)</span></div>
+                <div class="font-medium text-gray-800"><em>Kluyvera</em> <span class="text-red-500 font-semibold">(E)</span></div>
+                <div class="font-medium text-gray-800"><em>Kluyveromyces</em></div>
+                <div class="font-medium text-gray-800"><em>Lactobacillus</em></div>
+                <div class="font-medium text-gray-800"><em>Leclercia</em> <span class="text-red-500 font-semibold">(E)</span></div>
+                <div class="font-medium text-gray-800"><em>Leminorella</em> <span class="text-red-500 font-semibold">(E)</span></div>
+                <div class="font-medium text-gray-800"><em>Leptotrichia</em></div>
+                <div class="font-medium text-gray-800"><em>Leuconostoc</em></div>
+                <div class="font-medium text-gray-800"><em>Megamonas</em></div>
+                <div class="font-medium text-gray-800"><em>Megasphaera</em></div>
+                <div class="font-medium text-gray-800"><em>Mitsuokella</em></div>
+                <div class="font-medium text-gray-800"><em>Moellerella</em> <span class="text-red-500 font-semibold">(E)</span></div>
+                <div class="font-medium text-gray-800"><em>Mogibacterium</em></div>
+                <div class="font-medium text-gray-800"><em>Morganella</em> <span class="text-red-500 font-semibold">(E)</span></div>
+                <div class="font-medium text-gray-800"><em>Obesumbacterium</em> <span class="text-red-500 font-semibold">(+E)</span></div>
+                <div class="font-medium text-gray-800"><em>Odoribacter</em></div>
+                <div class="font-medium text-gray-800"><em>Pantoea</em> <span class="text-red-500 font-semibold">(+E)</span></div>
+                <div class="font-medium text-gray-800"><em>Parabacteroides</em></div>
+                <div class="font-medium text-gray-800"><em>Peptostreptococcus</em></div>
+                <div class="font-medium text-gray-800"><em>Pichia</em></div>
+                <div class="font-medium text-gray-800"><em>Porphyromonas</em></div>
+                <div class="font-medium text-gray-800"><em>Prevotella</em></div>
+                <div class="font-medium text-gray-800"><em>Proteus</em> <span class="text-red-500 font-semibold">(E)</span></div>
+                <div class="font-medium text-gray-800"><em>Providencia</em> <span class="text-red-500 font-semibold">(E)</span></div>
+                </div>
+                    </div>
+                </div>
+
+            <h4 class="text-lg font-bold text-indigo-800 mb-2">2. LCBI 臨床症狀標準 (依年齡區分)</h4>
+            <div class="overflow-x-auto mb-6">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-indigo-100">
+                        <tr>
+                            <th class="px-4 py-2 text-left text-xs font-bold text-indigo-800 uppercase tracking-wider">年齡組別</th>
+                            <th class="px-4 py-2 text-left text-xs font-bold text-indigo-800 uppercase tracking-wider">臨床症狀要求 (必須符合任一項)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200 text-sm text-gray-700">
+                        <tr>
+                            <td class="px-4 py-2 font-semibold">成人 / 兒童 (&gt; 1y)</td>
+                            <td class="px-4 py-2">1. <strong>發燒</strong> (<strong>&gt; 38°C</strong>) <strong>且</strong> 2. 需有其他局部感染症狀 (如寒顫、低血壓)。</td>
+                        </tr>
+                        <tr>
+                            <td class="px-4 py-2 font-semibold">嬰幼兒 (≤ 1y)</td>
+                            <td class="px-4 py-2">1. <strong>發燒</strong> (<strong>&gt; 38°C</strong>) 或<strong>低體溫</strong> (<strong>&lt; 36°C</strong>) <strong>或</strong> 2. 非特異性症狀 (如呼吸暫停、嗜睡、低血壓)。</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="text-xl font-bold text-indigo-800 mb-3 border-b border-indigo-300 pb-2">B. 黏膜屏障損傷 BSI (MBI-LCBI) 判定最終邏輯</h3>
+            <p class="text-gray-700 mb-4">MBI-LCBI 必須同時符合<strong>MBI 微生物</strong>和<strong>高風險臨床因子</strong>。</p>
+            <div class="overflow-x-auto mb-6">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-yellow-100">
+                        <tr>
+                            <th class="px-4 py-2 text-left text-xs font-bold text-yellow-800 uppercase tracking-wider">判定要素</th>
+                            <th class="px-4 py-2 text-left text-xs font-bold text-yellow-800 uppercase tracking-wider">MBI-LCBI 成立條件 (必須同時滿足)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200 text-sm text-gray-700">
+                        <tr>
+                            <td class="px-4 py-2 font-semibold">微生物學</td>
+                            <td class="px-4 py-2"><strong>必須</strong>由 <strong>MBI 微生物清單</strong>中的病原體引起。</td>
+                        </tr>
+                        <tr>
+                            <td class="px-4 py-2 font-semibold" rowspan="4">臨床風險因子 (擇一)</td>
+                            <td class="px-4 py-2">1. <strong>GVHD</strong> (移植物抗宿主病)。</td>
+                        </tr>
+                        <tr>
+                            <td class="px-4 py-2">2. <strong>腹瀉條件：</strong> 血液培養陽性日（DOE）或 DOE <strong>前 7 日內有腹瀉</strong>（不成形便）。</td>
+                        </tr>
+                        <tr>
+                            <td class="px-4 py-2">3. 在 IWP 內，<strong>絕對嗜中性球數 (ANC) &lt; 500</strong> <strong>或</strong> <strong>白血球數 (WBC) &lt; 500</strong>。</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="text-xl font-bold text-indigo-800 mb-3 border-b border-indigo-300 pb-2">C. 導管相關性：CVC 與 CLABSI/CRBSI 判定</h3>
+            
+            <h4 class="text-lg font-bold text-indigo-800 mb-2">1. 中心導管 (CVC) 最終判定清單（含 ECMO）</h4>
+            <p class="text-sm text-gray-700 mb-3">判斷依據的唯一關鍵是：導管尖端是否位於或接近心臟或大血管。</p>
+            <div class="grid grid-cols-2 gap-4 mb-6">
+                <div class="p-4 bg-green-50 rounded-lg border border-green-300">
+                    <h5 class="font-bold text-lg text-green-800 mb-3">✅ 算作中心導管 (CVC)</h5>
+                    <ul class="list-disc list-inside text-sm text-gray-700 ml-4 space-y-1">
+                        <li><strong>葉克膜導管</strong> (ECMO Cannula)</li>
+                        <li><strong>PICC</strong> (經周邊置入中心導管)</li>
+                        <li><strong>洗腎導管</strong> (Dialysis Catheter)</li>
+                        <li><strong>植入式中心導管</strong> (Port-A, Hickman, Broviac 等)</li>
+                        <li><strong>肺動脈導管</strong> (Pulmonary Artery Catheter)</li>
+                        <li><strong>位於大血管</strong>的內頸靜脈、鎖骨下靜脈、股靜脈導管</li>
+                        <li><strong>新生兒臍動/靜脈導管</strong> (Neonatal Umbilical Catheters)</li>
+                    </ul>
+                </div>
+                <div class="p-4 bg-red-50 rounded-lg border border-red-300">
+                    <h5 class="font-bold text-lg text-red-800 mb-3">❌ 不算作中心導管 (非 CVC)</h5>
+                    <ul class="list-disc list-inside text-sm text-gray-700 ml-4 space-y-1">
+                        <li><strong>周邊靜脈導管</strong> (Peripheral IV, PIV)</li>
+                        <li><strong>中線導管</strong> (Midline Catheter)</li>
+                        <li><strong>動脈導管</strong> (Arterial Catheter)</li>
+                        <li><strong>導管鞘</strong> (Introducer Sheaths) <strong>本身</strong></li>
+                        <li>任何尖端僅在<strong>周邊靜脈</strong>的導管</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h4 class="text-lg font-bold text-indigo-800 mb-2">2. CLABSI 與 CRBSI 最終比較</h4>
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-red-200">
+                    <thead class="bg-red-50">
+                        <tr>
+                            <th class="px-4 py-2 text-left text-xs font-bold text-red-800 uppercase tracking-wider border-r border-red-200" style="width: 30%;">特徵</th>
+                            <th class="px-4 py-2 text-left text-xs font-bold text-red-800 uppercase tracking-wider border-r border-red-200">導管相關血流感染 (CLABSI)</th>
+                            <th class="px-4 py-2 text-left text-xs font-bold text-red-800 uppercase tracking-wider">導管源性血流感染 (CRBSI)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-red-200 text-sm text-gray-700">
+                        <tr>
+                            <td class="px-4 py-2 font-semibold border-r border-red-200">導管要求</td>
+                            <td colspan="2" class="px-4 py-2">中心導管 (CVC) 必須存在，且符合以下任一：<br>1. CVC 使用<strong>超過 2 日</strong>，且 DOE 當天有使用。<br>2.  CVC 使用超過 2 日，且 在 DOE <strong>前一日才移除</strong>。</td>
+                        </tr>
+                        <tr>
+                            <td class="px-4 py-2 font-semibold border-r border-red-200">判定準則</td>
+                            <td class="px-4 py-2 border-r border-red-200"><strong>關鍵條件：</strong> <strong>LCBI 成立</strong> + <strong>CVC 存在</strong> + <strong>排除續發性感染</strong>。<br><strong>所需證據：</strong> <strong>無需</strong>移除導管或導管尖端培養。僅需電子病歷的<strong>導管紀錄</strong>與<strong>血液培養報告</strong>。</td>
+                            <td class="px-4 py-2"><strong>關鍵條件：</strong> <strong>BSI 臨床症狀</strong> + <strong>無其他感染源</strong> + <strong>導管來源的嚴格證明</strong>。<br><strong>所需證據：</strong> <strong>必須</strong>滿足以下任一<strong>嚴格實驗室標準</strong>：<br>1. <strong>導管尖端培養 ≥ 15 CFU/節段</strong>。<br><strong>或</strong> 2. CVC 血培養比周邊血培養<strong>提早 ≥ 2 小時 陽性</strong>。</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </p>
+</div>
+
+        <div id="pneu_detail" class="tab-content bg-white p-6 shadow-xl rounded-lg mb-8 ring-1 ring-gray-100">
+            <h1 class="text-3xl font-bold mb-6 text-gray-800">肺炎 (PNEU) - 監測定義</h1>
+            <p class="text-gray-700 mb-6 border-l-4 border-indigo-400 pl-4 py-2 bg-indigo-50">
+                肺炎判定分為 PNU1 (臨床)、PNU2 (常見微生物) 和 PNU3 (免疫不全特殊微生物) 三個次部位，必須先通過<strong>核心排除通則</strong>後才能進行細部判定。
+            </p>
+
+            <h3 class="text-xl font-bold text-indigo-800 mb-3 border-b border-indigo-300 pb-2">I. 核心排除與通則 (所有 PNEU 類型適用)</h3>
+            <div class="overflow-x-auto mb-6">
+                <table class="min-w-full divide-y divide-gray-200 text-sm text-gray-700">
+                    <thead class="bg-red-100">
+                        <tr>
+                            <th class="px-4 py-2 text-left text-xs font-bold text-red-800 uppercase tracking-wider" style="width: 25%;">邏輯檢查點</th>
+                            <th class="px-4 py-2 text-left text-xs font-bold text-red-800 uppercase tracking-wider" style="width: 50%;">判定標準</th>
+                            <th class="px-4 py-2 text-left text-xs font-bold text-red-800 uppercase tracking-wider">系統指令/判定結果</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        <tr>
+                            <td class="custom-td font-semibold">POA 排除</td>
+                            <td class="custom-td">感染發生日期 (DOE) 是否在<strong>本次住院的第 2 天或之前 (HD ≤ 2)</strong>?</td>
+                            <td class="custom-td">若符合，<strong>強制排除</strong>通報 (視為社區感染 CAI)。</td>
+                        </tr>
+                        <tr>
+                            <td class="custom-td font-semibold">RIT 排除</td>
+                            <td class="custom-td">感染事件是否落在<strong>同部位前一個 PNEU 事件的 14 天內</strong>?</td>
+                            <td class="custom-td">若符合，<strong>不產生新事件</strong>，僅將新病原體增列至原事件。</td>
+                        </tr>
+                        <tr>
+                            <td class="custom-td font-semibold text-red-700">微生物排除</td>
+                            <td class="custom-td">呼吸道檢體中是否分離出 <strong>腸球菌屬 (<i>Enterococcus</i> spp.)</strong>?</td>
+                            <td class="custom-td">若符合，該微生物證據<strong>無效</strong>，無法用來成立 PNEU。</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+
+            <h3 class="text-xl font-bold text-indigo-800 mb-3 border-b border-indigo-300 pb-2">II. PNEU 三大次部位準則</h3>
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-blue-100">
+                        <tr>
+                            <th class="px-2 py-3 text-left text-xs font-bold text-blue-800 uppercase tracking-wider border-r" style="width: 18%;">PNEU 次部位</th>
+                            <th class="px-2 py-3 text-left text-xs font-bold text-blue-800 uppercase tracking-wider border-r" style="width: 27%;">PNU1: 臨床確認之肺炎</th>
+                            <th class="px-2 py-3 text-left text-xs font-bold text-blue-800 uppercase tracking-wider border-r" style="width: 28%;">PNU2: 常見細菌/黴菌/病毒感染</th>
+                            <th class="px-2 py-3 text-left text-xs font-bold text-blue-800 uppercase tracking-wider" style="width: 27%;">PNU3: 免疫不全病人之肺炎</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200 text-xs text-gray-700">
+                        <tr>
+                            <td class="custom-td font-semibold border-r">影像學 (Radiology)</td>
+                            <td class="custom-td border-r"><strong>必須</strong>滿足以下任一：<br>1. 胸部 X 光片出現<strong>新發或持續的浸潤 (Infiltrate)</strong>、<strong>實變 (Consolidation)</strong> 或<strong>空洞 (Cavitation)</strong>。<br>2. 影像學表現與<strong>支氣管肺炎或肺膿瘍</strong>一致。<br><strong>【核心要求】</strong>：<strong>至少連續 2 張</strong> X 光片符合 (除非有心肺疾病，則 1 張即可)。</td>
+                            <td class="custom-td border-r"><strong>必須</strong>符合：同 PNU1 (CxR 核心要求)。</td>
+                            <td class="custom-td"><strong>必須</strong>符合：同 PNU1 (CxR 核心要求)。</td>
+                        </tr>
+                        <tr>
+                            <td class="custom-td font-semibold border-r">臨床症狀 (Symptoms)</td>
+                            <td class="custom-td border-r"><strong>必須</strong>滿足以下 <strong>至少 2 項</strong> (任一類別)：<br><strong>【嬰兒 (≤ 1 歲)】</strong>：<br>1. 發燒 (&gt; 38°C) 或 低溫 (&lt; 36°C)。<br>2. 非特異性症狀 (如呼吸暫停、嗜睡)。<br><strong>【其他人 (&gt; 1 歲) (擇 2)】</strong>：<br>1. 發燒 (&gt; 38°C) 或 低溫 (&lt; 36°C)。<br>2. 新發膿痰/分泌物增多、氣管內抽吸物增多。<br>3. 氣體交換惡化 (如血氧下降)。<br>4. 70 歲以上：新發意識狀態改變 (且無其他原因可解釋)。</td>
+                            <td class="custom-td border-r"><strong>必須</strong>滿足以下 <strong>至少 1 項</strong>：<br>1. 發燒 (&gt; 38°C) 或 低溫 (&lt; 36°C)。<br>2. 任何部位的<strong>白血球異常</strong> (WBC &lt; 4K 或 &gt; 12K)。<br>3. 70 歲以上：新發意識狀態改變 (且無其他原因可解釋)。</td>
+                            <td class="custom-td"><strong>必須</strong>滿足以下 <strong>至少 1 項</strong>：<br>1. 發燒 (&gt; 38°C) 或 低溫 (&lt; 36°C)。<br>2. 任何部位的<strong>白血球異常</strong> (WBC &lt; 4K 或 &gt; 12K)。<br>3. 70 歲以上：新發意識狀態改變 (且無其他原因可解釋)。</td>
+                        </tr>
+                        <tr>
+                            <td class="custom-td font-semibold border-r">微生物學/實驗室證據</td>
+                            <td class="custom-td border-r"><strong>無需</strong>實驗室證據。</td>
+                            <td class="custom-td border-r"><strong>必須</strong>滿足以下 <strong>至少 1 項</strong>：<br>1. 血液/肋膜液培養<strong>陽性</strong>。<br>2. <strong>無氣管內管</strong>：痰液<strong>細菌計數 ≥ 2+</strong>。<br>3. 肺部組織培養/病理切片<strong>陽性</strong>。<br>4. 合格檢體 (如 BAL) 培養陽性，且菌量符合標準。<br>5. <strong>退伍軍人症</strong> 尿液抗原 (Urine Ag) <strong>陽性</strong>。<br>6. <strong>其他</strong> PNU2 認可的非培養基礎檢驗陽性 (如 Influenza PCR)。</td>
+                            <td class="custom-td"><strong>必須</strong>滿足以下 <strong>至少 1 項</strong>：<br>1. 血液或呼吸道檢體<strong>非培養基礎</strong>檢驗<strong>陽性</strong> (如 CMV, PCP 等)。<br>2. 肺組織培養或組織病理學證據顯示肺炎。<br>3. <strong>PNU3 特例：<i>Candida</i> spp.</strong> 在合格檢體中分離出<strong>陽性</strong>。</td>
+                        </tr>
+                        <tr>
+                            <td class="custom-td font-semibold border-r">特殊微生物限制</td>
+                            <td class="custom-td border-r">無限制</td>
+                            <td class="custom-td border-r"><strong>不可</strong>列入：<i>Candida</i> spp.、<i>Enterococcus</i> spp.</td>
+                            <td class="custom-td"><strong>不可</strong>列入：<i>Enterococcus</i> spp.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="text-xl font-bold text-indigo-800 mb-3 mt-6 border-b border-indigo-300 pb-2">III. 呼吸器相關肺炎 (VAP) 的額外條件</h3>
+            <div class="p-4 bg-yellow-100 rounded-lg border border-yellow-300">
+                <ul class="list-disc list-inside text-sm text-gray-700 ml-4 space-y-1">
+                    <li><strong>前提：</strong> 必須先符合 PNU1、PNU2 或 PNU3 的任一標準。</li>
+                    <li><strong>裝置使用要求：</strong> 病患在感染發生日期 (DOE) 當日，<strong>或</strong> DOE 前一日，有使用<strong>機械呼吸器 (插管或氣切的 Ventilator)</strong> 至少 <strong>2 個日曆日</strong> (HD &gt; 2)。</li>
+                    <li><strong>歸因：</strong> 若同時符合 PNEU 判定與呼吸器使用條件，則判定為 <strong>VAP</strong> (Ventilator-Associated Pneumonia)。</li>
+                </ul>
+            </div>
+        </div>
+     </p>
+ </div>
+
+<div id="uti_detail" class="tab-content bg-white p-6 shadow-xl rounded-lg mb-8 ring-1 ring-gray-100">
+  <h1 class="text-3xl font-bold mb-6 text-gray-800">泌尿道感染 (UTI) - 監測定義</h1>
+  <p class="text-sm text-indigo-700 font-medium">在 UTI 事件 (SUTI 或 ABUTI) 監測定義成立後，必須接著判定是否與侵入性留置導管相關。</p>
+    <p class="text-xs text-indigo-600 bg-indigo-50 p-2 border border-indigo-200 rounded">
+        <strong>NNIS/TCPI 範圍：</strong>所有侵入性留置導管相關的UTI(含ABUTI)，皆為NNIS監視事件；其中CA-SUTI為TCPI監視事件。
+    </p>
+
+<div class="mb-10">
+                <h2 class="text-2xl font-semibold mb-4 text-indigo-700 border-b pb-2">一、 非導管相關泌尿道感染 (SUTI/ABUTI) 核心定義</h2>
+                <div class="table-responsive">
+                    <table class="w-full border-collapse bg-white shadow-md rounded-lg definition-table">
+                        <thead>
+                            <tr>
+                                <th class="w-1/5">判定代碼 (CODE)</th>
+                                <th class="w-[8%]">年齡</th>
+                                <th class="w-1/2">核心證據要求 (必須符合任一項)</th>
+                                <th class="w-1/4">判定關鍵與注意事項</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>SUTI<br>(有症狀)</td>
+                                <td>> 1 歲</td>
+                                <td>
+                                    1. 病患至少有下列任一症狀：<span class="highlight-text">發燒 (></span>38°C)、急尿、頻尿、恥骨上疼痛、肋骨脊椎角疼痛或血尿。<br>
+                                    2. 尿液檢體 (中段尿或導尿) 培養出細菌數≧ 10<sup>5</sup> CFU/ml</span>。
+                                </td>
+                                <td>
+                                    需同時符合 症狀 + 培養結果 兩大條件。<br>                                    
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>SUTI<br>(有症狀)</td>
+                                <td>≦ 1 歲</td>
+                                <td>
+                                    1. 病患至少有下列任一症狀或徵象：發燒 >38°C 或<span class="highlight-text">低體溫 (<36°C)</span>、呼吸暫停、心跳過緩、嗜睡、嘔吐、恥骨上壓痛 (suprapubic tenderness)、肋脊角疼痛或壓痛等。<br>
+                                    2. 尿液檢體 (中段尿或導尿) 培養出細菌數 ≧10<sup>5</sup> CFU/ml</span>。
+                                </td>
+                                <td>
+                                    針對嬰幼兒的症狀標準，比成人更寬鬆。<br>
+                                    必須是經無菌採集的檢體。
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>ABUTI<br>(無症狀)</td>
+                                <td>所有</td>
+                                <td>
+                                    1. 尿液檢體 (非中段尿或導尿) 培養出細菌數≧ 10<sup>5</sup> CFU/ml</span>。<br>
+                                    2. 且其中至少有 1 種與尿液所培養出菌落數 ≧10<sup>5</sup> CFU/ml</span> 的微生物與血液培養的微生物相符。
+                                </td>
+                                <td>
+                                    不需症狀，但通常要求是經侵入性採集。<br>
+                                 </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="mb-10">
+                <h2 class="text-2xl font-semibold mb-4 text-indigo-700 border-b pb-2">二、 導管相關泌尿道感染 (CAUTI) 歸因條件</h2>
+                <p class="mb-3 text-sm text-gray-600 border-l-4 border-red-300 pl-4 py-2 bg-red-50">
+                    核心要求： 留置尿管必須使用超過2天，且在 DOE 當天或前一天有留置導尿管 (Foley/Suprapubic) 且符合以下任一 CAUTI 準則。
+                </p>                
+            </div>
+
+    <table class="min-w-full divide-y divide-gray-200 border border-gray-300">
+        <thead class="bg-indigo-50">
+            <tr>
+                <th class="px-3 py-2 text-left text-xs font-medium text-gray-700 uppercase w-1/4">歸因要素</th>
+                <th class="px-3 py-2 text-left text-xs font-medium text-gray-700 uppercase w-1/4">CAUTI 成立條件 (三者須同時符合)</th>
+                <th class="px-3 py-2 text-left text-xs font-medium text-gray-700 uppercase w-1/2">裝置歸因例外與排除</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200">
+            <tr class="hover:bg-gray-50">
+                <td class="px-3 py-2 whitespace-nowrap text-sm font-medium text-gray-900">導管類型限制</td>
+                <td class="px-3 py-2 text-sm text-gray-500">必須置放 <strong>留置導尿管 (Foley Catheter)</strong>。</td>
+                <td class="px-3 py-2 text-sm text-red-600">
+                    <strong>排除對象：</strong> 外部收集裝置 (如尿套)、間歇性導尿、單次導尿採樣，以及<strong>恥骨上導尿管</strong>，均不可歸因 CAUTI。
+                </td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+                <td class="px-3 py-2 whitespace-nowrap text-sm font-medium text-gray-900">導管存在時間</td>
+                <td class="px-3 py-2 text-sm text-gray-500">導管必須在感染日期 (DOE) <strong>當天或前一天</strong> 仍持續置於病患體內。</td>
+                <td class="px-3 py-2 text-sm text-gray-500">這是導管相關感染的基礎定義。</td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+                <td class="px-3 py-2 whitespace-nowrap text-sm font-medium text-gray-900">移除後歸因窗</td>
+                <td class="px-3 py-2 text-sm text-gray-500">若導管已移除，感染日期 (DOE) 必須在導管移除後的 <strong>Day 1 或 Day 2</strong> 內發生。</td>
+                <td class="px-3 py-2 text-sm text-gray-500">若 DOE 在移除後 Day 3 或更晚發生，則事件應歸類為 SUTI (非導管相關)。</td>
+            </tr>
+        </tbody>
+    </table>
+<div id="uti-elderly-rule-standalone" class="bg-red-100 border-l-4 border-red-500 text-red-800 p-4 rounded-md shadow-md" role="alert">
+    <div class="flex">
+        <div class="ml-3">
+            <p class="text-sm font-bold">⚠️ 重要判定排除：非導管老年人發燒例外</p>
+            <p class="text-sm">
+                在<strong>無導尿管</strong>的>65 歲病人中，單純的發燒 (或單純的寒顫/低血壓) <strong>不應被單獨視為 SUTI 成立的臨床症狀</strong>。必須有<strong>其他部位特異性症狀</strong> (如頻尿、急尿等) 共同存在，才能收案為 SUTI。否則應視為 ASB (無症狀菌尿) 處理。
+            </p>
+        </div>
+    </div>
+</div>
+</div>
+
+        <div id="ssi_detail" class="tab-content bg-white p-6 shadow-xl rounded-lg mb-8 ring-1 ring-gray-100">
+            <h1 class="text-3xl font-bold mb-6 text-gray-800">手術部位感染 (SSI) - 監測定義</h1>
+            <div class="p-4 mb-6 bg-red-50 rounded-lg border border-red-200">
+                <h3 class="text-lg font-bold text-red-700 mb-2">SSI 核心追蹤天數 (DOE)</h3>
+                <ul class="list-disc list-inside text-sm text-gray-700 space-y-1">
+                    <li><span class="font-semibold">無植入物手術：</span> 感染必須發生在手術後的 30 天內。</li>
+                    <li><span class="font-semibold">有植入物手術：</span> 感染必須發生在手術後的 90 天內。</li>
+                  </ul>
+               
+            </div>
+
+
+            <h3 class="text-xl font-bold text-red-700 mb-4 mt-6 border-b pb-2">A. 淺層切口 SSI (Superficial Incisional SSI, SSI-S)</h3>
+            <p class="text-sm text-gray-600 mb-4">感染發生於表皮、真皮、皮下組織內，且符合下列<span class="text-white bg-indigo-500 px-1 rounded font-semibold">至少一項</span>準則：</p>
+            <div class="overflow-x-auto mb-8">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-red-100">
+                        <tr>
+                            <th class="px-4 py-3 text-left text-sm font-bold text-red-800 uppercase tracking-wider">準則要素</th>
+                            <th class="px-4 py-3 text-left text-sm font-bold text-red-800 uppercase tracking-wider">描述與條件 (皆須發生在追蹤期內)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200 text-sm text-gray-700">
+                        <tr>
+                            <td class="custom-td font-semibold">準則 1 (DRAIN)</td>
+                            <td class="custom-td">手術部位有膿樣引流物 (Purulent drainage)，且源自淺層切口。</td>
+                        </tr>
+                        <tr>
+                            <td class="custom-td font-semibold">準則 2 (CULT)</td>
+                            <td class="custom-td">由淺層切口組織或引流液培養出微生物。</td>
+                        </tr>
+                        <tr>
+                            <td class="custom-td font-semibold">準則 3 (MD/DX)</td>
+                            <td class="custom-td">醫師或手術醫師診斷為 SSI-S，或需進行二次切開引流 (re-opening) 處理淺層感染。</td>
+                        </tr>
+                        <tr>
+                            <td class="custom-td font-semibold text-xs text-red-600">排除條件</td>
+                            <td class="custom-td">穿線處 (Stitch abscess)、針孔感染 (pin site) 或單純蜂窩組織炎 (Cellulitis) 應排除。</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="text-xl font-bold text-red-700 mb-4 mt-6 border-b pb-2">B. 深層切口 SSI (Deep Incisional SSI, SSI-D)</h3>
+            <p class="text-sm text-gray-600 mb-4">感染發生於深層軟組織（筋膜、肌肉），且符合下列<span class="text-white bg-indigo-500 px-1 rounded font-semibold">至少一項</span>準則：</p>
+            <div class="overflow-x-auto mb-8">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-red-100">
+                        <tr>
+                            <th class="px-4 py-3 text-left text-sm font-bold text-red-800 uppercase tracking-wider">準則要素</th>
+                            <th class="px-4 py-3 text-left text-sm font-bold text-red-800 uppercase tracking-wider">描述與條件 (皆須發生在追蹤期內)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200 text-sm text-gray-700">
+                        <tr>
+                            <td class="custom-td font-semibold">準則 1 (DRAIN)</td>
+                            <td class="custom-td">深層切口有膿樣引流物 (Purulent drainage)，但不來自器官/腔室。</td>
+                        </tr>
+                        <tr>
+                            <td class="custom-td font-semibold">準則 2 (SEP)</td>
+                            <td class="custom-td">深層切口處有自發性傷口裂開 (dehiscence) 或經手術醫師刻意切開，且具備<span class="text-white bg-indigo-500 px-1 rounded font-semibold">至少一項</span>發炎症狀 (發燒 > 38°C, 局部疼痛/壓痛)。</td>
+                        </tr>
+                        <tr>
+                            <td class="custom-td font-semibold">準則 3 (CULT/IMAG)</td>
+                            <td class="custom-td">由深層切口組織或引流液培養出微生物，或經病理/影像學證實有深層膿瘍。</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="text-xl font-bold text-red-700 mb-4 mt-6 border-b pb-2">C. 器官/腔室 SSI (Organ/Space SSI, SSI-O)</h3>
+            <p class="text-sm text-gray-600 mb-4">感染發生於除了切口以外，任何被手術切入或操作的器官/腔室層面，且符合下列<span class="text-white bg-indigo-500 px-1 rounded font-semibold">至少一項</span>準則：</p>
+            <div class="overflow-x-auto mb-8">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-red-100">
+                        <tr>
+                            <th class="px-4 py-3 text-left text-sm font-bold text-red-800 uppercase tracking-wider">準則要素</th>
+                            <th class="px-4 py-3 text-left text-sm font-bold text-red-800 uppercase tracking-wider">描述與條件 (皆須發生在追蹤期內)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200 text-sm text-gray-700">
+                        <tr>
+                            <td class="custom-td font-semibold">準則 1 (DRAIN)</td>
+                            <td class="custom-td">從器官/腔室引流管 (非閉鎖式引流，如胸管、腹腔引流) 排出膿樣引流物。</td>
+                        </tr>
+                        <tr>
+                            <td class="custom-td font-semibold">準則 2 (CULT)</td>
+                            <td class="custom-td">由器官/腔室組織或引流液培養出微生物。</td>
+                        </tr>
+                        <tr>
+                            <td class="custom-td font-semibold">準則 3 (ABSCESS/PATH/IMAG)</td>
+                            <td class="custom-td">經病理學或影像學檢查 (X-ray, CT, MRI, Ultrasound) 證實有膿瘍或感染證據。</td>
+                        </tr>
+                        <tr>
+                            <td class="custom-td font-semibold">準則 4 (MD/DX)</td>
+                            <td class="custom-td">醫師或手術醫師診斷為 SSI-O。</td>
+                        </tr>
+                        <tr>
+                            <td class="custom-td font-semibold text-xs text-red-600">排除條件</td>
+                            <td class="custom-td">若 SSI-O 診斷成立，SSI-S 或 SSI-D即使符合準則，也不應同時通報。SSI-O 優先。</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <hr class="my-6 border-red-300">
+
+            <h3 class="text-2xl font-bold text-indigo-700 mb-4 mt-6 border-b pb-2">D. SSI 風險分層與多重手術歸因邏輯</h3>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <h4 class="text-xl font-bold text-blue-700 mb-3 border-b border-blue-300 pb-2">NNIS (NHSN) 風險指數計算 (SIR Model 基礎)</h4>
+                    <p class="text-sm text-gray-700 mb-3">NNIS 風險指數用於衡量手術的內在風險，是計算 SIR (標準化感染比率) 的核心要素，共包含 3 個風險因子，每符合一項計1 點。</p>
+                    
+                    <ul class="space-y-3 text-sm text-gray-700 list-disc list-inside ml-4 mb-4">
+                        <li><span class="font-bold">風險因子 1：ASA Score</span>
+                            <p class="ml-2 text-xs text-gray-600">ASA Physical Status Class 為3、4 或 5 (高風險病人)。</p>
+                        </li>
+                        <li><span class="font-bold">風險因子 2：Wound Class</span>
+                            <p class="ml-2 text-xs text-gray-600">術後傷口分類 為 Class 3 (Contaminated) 或 Class 4 (Dirty/Infected)**。</p>
+                        </li>
+                        <li><span class="font-bold">風險因子 3：Duration</span>
+                            <p class="ml-2 text-xs text-gray-600">手術時間長度** 超過該術式 75th 百分位數 (Q3)。</p>
+                        </li>
+                    </ul>
+                    
+                    <h5 class="font-bold text-sm text-blue-800 mt-4">最終風險分層：</h5>
+                    <div class="flex space-x-4 mt-2 text-center text-sm">
+                        <div class="flex-1 p-2 bg-white border rounded"><strong>0 點</strong> (低風險)</div>
+                        <div class="flex-1 p-2 bg-white border rounded"><strong>1 點</strong> (中低風險)</div>
+                        <div class="flex-1 p-2 bg-white border rounded"><strong>2 點</strong> (中高風險)</div>
+                        <div class="flex-1 p-2 bg-white border rounded"><strong>3 點</strong> (高風險)</div>
+                    </div>
+                </div>
+
+                <div class="p-4 bg-yellow-50 rounded-lg border border-yellow-200">
+                    <h4 class="text-xl font-bold text-yellow-700 mb-3 border-b border-yellow-300 pb-2">多重手術歸因邏輯 (Multiple Procedures)</h4>
+                    <p class="text-sm text-gray-700 mb-3">當病患在**同一住院期間**進行多次手術，或在**同日**進行多個術式時，需依以下優先級歸因 SSI：</p>
+                    
+                    <ul class="space-y-3 text-sm text-gray-700 list-decimal list-inside ml-4">
+                        <li>
+                            <span class="font-bold">同日多術式歸因 (最優先)：</span>
+                            <p class="ml-2 text-xs text-gray-600">SSI 應歸因於<span class="text-white bg-indigo-500 px-1 rounded font-semibold">最近的</span>且與感染部位最<span class="text-white bg-indigo-500 px-1 rounded font-semibold">相關的 </span>NNIS 術式代碼 (Procedure Code)。若有疑問，優先選擇**風險較高**的術式代碼。</p>
+                        </li>
+                        <li>
+                            <span class="font-bold">NNIS 優先代碼原則：</span>
+                            <p class="ml-2 text-xs text-gray-600">若同日進行多個主要 NNIS 術式 (例如 CHOL + COLO)，且感染位置無法明確區分，則應優先通報 NNIS 代碼表中<span class="text-white bg-indigo-500 px-1 rounded font-semibold">優先級較高</span>的術式。</p>
+                        </li>
+                        <li>
+                            <span class="font-bold">感染部位決定術式：</span>
+                            <p class="ml-2 text-xs text-gray-600">若腹壁感染 (SSI-S/D)，且病患進行了數種腹部手術，必須根據感染深度和感染位置，判斷與哪一個手術切口關係最近或風險最高。</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h3 class="text-xl font-bold text-indigo-700 mb-4 mt-8 border-b pb-2">E. NNIS 術式歸因優先級列表 (Priority List)</h3>
+            <p class="text-sm text-gray-600 mb-4">此列表用於決定當多個手術代碼存在時的 SSI 歸因優先順序 (數字越小，優先級越高)。</p>
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th class="px-4 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">群組 (Group)</th>
+                            <th class="px-4 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">優先級 (Priority)</th>
+                            <th class="px-4 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">NNIS 代碼 (USANNIS Code)</th>
+                            <th class="px-4 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">術式名稱 (Procedure Name)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200 text-sm text-gray-700">
+                        <tr><td class="custom-td font-semibold bg-indigo-50" rowspan="18">A (腹部)</td><td class="custom-td">01</td><td class="custom-td">LTP</td><td class="custom-td">Liver transplant (肝臟移植)</td></tr>
+                        <tr><td class="custom-td">02</td><td class="custom-td">COLO</td><td class="custom-td">Colon surgery (結腸手術)</td></tr>
+                        <tr><td class="custom-td">03</td><td class="custom-td">BILI</td><td class="custom-td">Bile duct, liver or pancreatic surgery (膽管、肝臟或胰臟手術)</td></tr>
+                        <tr><td class="custom-td">04</td><td class="custom-td">SB</td><td class="custom-td">Small bowel surgery (小腸手術)</td></tr>
+                        <tr><td class="custom-td">05</td><td class="custom-td">REC</td><td class="custom-td">Rectal surgery (直腸手術)</td></tr>
+                        <tr><td class="custom-td">06</td><td class="custom-td">KTP</td><td class="custom-td">Kidney transplant (腎臟移植)</td></tr>
+                        <tr><td class="custom-td">07</td><td class="custom-td">GAST</td><td class="custom-td">Gastric surgery (胃手術)</td></tr>
+                        <tr><td class="custom-td">08</td><td class="custom-td">AAA</td><td class="custom-td">Abdominal aortic aneurysm repair (腹主動脈瘤修復)</td></tr>
+                        <tr><td class="custom-td">09</td><td class="custom-td">HYST</td><td class="custom-td">Abdominal hysterectomy (腹部子宮切除術)</td></tr>
+                        <tr><td class="custom-td">10</td><td class="custom-td">CSEC</td><td class="custom-td">Cesarean section (剖腹產)</td></tr>
+                        <tr><td class="custom-td">11</td><td class="custom-td">XLAP</td><td class="custom-td">Exploratory laparotomy (探查性腹腔手術)</td></tr>
+                        <tr><td class="custom-td">12</td><td class="custom-td">APPY</td><td class="custom-td">Appendix Surgery (闌尾手術)</td></tr>
+                        <tr><td class="custom-td">13</td><td class="custom-td">HER</td><td class="custom-td">Herniorrhaphy (疝氣修補術)</td></tr>
+                        <tr><td class="custom-td">14</td><td class="custom-td">NEPH</td><td class="custom-td">Kidney surgery (腎臟手術)</td></tr>
+                        <tr><td class="custom-td">15</td><td class="custom-td">VHYS</td><td class="custom-td">Vaginal Hysterectomy (陰道子宮切除術)</td></tr>
+                        <tr><td class="custom-td">16</td><td class="custom-td">SPLE</td><td class="custom-td">Spleen Surgery (脾臟手術)</td></tr>
+                        <tr><td class="custom-td">17</td><td class="custom-td">CHOL</td><td class="custom-td">Gallbladder surgery (膽囊手術)</td></tr>
+                        <tr><td class="custom-td">18</td><td class="custom-td">OVRY</td><td class="custom-td">Ovarian surgery (卵巢手術)</td></tr>
+                        <tr><td class="custom-td font-semibold bg-green-50" rowspan="7">B (心胸)</td><td class="custom-td">01</td><td class="custom-td">HTP</td><td class="custom-td">Heart transplant (心臟移植)</td></tr>
+                        <tr><td class="custom-td">02</td><td class="custom-td">Lung transplantation (lungs)</td><td class="custom-td">雙肺移植</td></tr>
+                        <tr><td class="custom-td">03</td><td class="custom-td">Lung transplantation (single lung)</td><td class="custom-td">單肺移植</td></tr>
+                        <tr><td class="custom-td">04</td><td class="custom-td">CBGB</td><td class="custom-td">Coronary bypass with chest & donor incisions (冠狀動脈繞道, 含胸部和供體切口)</td></tr>
+                        <tr><td class="custom-td">05</td><td class="custom-td">CBGC</td><td class="custom-td">Coronary bypass graft with chest incision (冠狀動脈繞道, 僅胸部切口)</td></tr>
+                        <tr><td class="custom-td">06</td><td class="custom-td">CARD</td><td class="custom-td">Cardiac surgery (心臟手術)</td></tr>
+                        <tr><td class="custom-td">07</td><td class="custom-td">THOR</td><td class="custom-td">Thoracic surgery (胸腔手術)</td></tr>
+                        <tr><td class="custom-td font-semibold bg-yellow-50" rowspan="4">C (神經)</td><td class="custom-td">01</td><td class="custom-td">VSHN</td><td class="custom-td">Ventricular shunt (腦室分流術)</td></tr>
+                        <tr><td class="custom-td">02</td><td class="custom-td">CRAN</td><td class="custom-td">Craniotomy (開顱術)</td></tr>
+                        <tr><td class="custom-td">03</td><td class="custom-td">FUSN</td><td class="custom-td">Spinal fusion (脊柱融合術)</td></tr>
+                        <tr><td class="custom-td">04</td><td class="custom-td">LAM</td><td class="custom-td">Laminectomy (椎板切除術)</td></tr>
+                        <tr><td class="custom-td font-semibold bg-blue-50" rowspan="2">D (甲狀腺/頸部)</td><td class="custom-td">01</td><td class="custom-td">NECK</td><td class="custom-td">Neck surgery (頸部手術)</td></tr>
+                        <tr><td class="custom-td">02</td><td class="custom-td">THYR</td><td class="custom-td">Thyroid and/or parathyroid surgery (甲狀腺和/或副甲狀腺手術)</td></tr>
+                        <tr><td class="custom-td font-semibold bg-purple-50" rowspan="10">E (血管/骨科/雜項)</td><td class="custom-td">01</td><td class="custom-td">AVSD</td><td class="custom-td">AV shunt for dialysis (洗腎用動靜脈分流術)</td></tr>
+                        <tr><td class="custom-td">02</td><td class="custom-td">CEA</td><td class="custom-td">Carotid endarterectomy (頸動脈內膜切除術)</td></tr>
+                        <tr><td class="custom-td">03</td><td class="custom-td">PACE</td><td class="custom-td">Pacemaker surgery (心臟起搏器手術)</td></tr>
+                        <tr><td class="custom-td">04</td><td class="custom-td">PVBY</td><td class="custom-td">Peripheral vascular bypass surgery (周邊血管繞道手術)</td></tr>
+                        <tr><td class="custom-td">05</td><td class="custom-td">BRST</td><td class="custom-td">Breast surgery (乳房手術)</td></tr>
+                        <tr><td class="custom-td">06</td><td class="custom-td">HPRO</td><td class="custom-td">Hip prosthesis (人工髖關節置換術)</td></tr>
+                        <tr><td class="custom-td">07</td><td class="custom-td">KPRO</td><td class="custom-td">Knee prosthesis (人工膝關節置換術)</td></tr>
+                        <tr><td class="custom-td">08</td><td class="custom-td">FX</td><td class="custom-td">Open reduction of fracture (開放性骨折復位術)</td></tr>
+                        <tr><td class="custom-td">09</td><td class="custom-td">AMP</td><td class="custom-td">Limb Amputation (肢體截肢術)</td></tr>
+                        <tr><td class="custom-td">10</td><td class="custom-td">PRST</td><td class="custom-td">Prostate surgery (前列腺手術)</td></tr>
+                        <tr><td class="custom-td font-semibold bg-red-50" rowspan="1">F (其他)</td><td class="custom-td">01</td><td class="custom-td">OTHER</td><td class="custom-td">Other Procedures (其他未分類手術)</td></tr>
+                    </tbody>
+                </table>
+        </div>
+
+<div id="other_detail" class="tab-content bg-white p-6 shadow-xl rounded-lg mb-8 ring-1 ring-gray-100">
+            <h1 class="text-3xl font-bold mb-6 text-gray-800">其他部位感染 - 監測定義</h1>
+            <div class="mb-10">
+                <h2 class="text-2xl font-semibold mb-4 text-indigo-700 border-b pb-2">一、骨和關節感染 (BJ-BONE AND JOINT INFECTION)</h2>
+                <div class="table-responsive">
+                    <table class="w-full border-collapse bg-white shadow-md rounded-lg definition-table">
+                        <thead>
+                            <tr>
+                                <th class="w-1/6">感染部位/類型 (CODE)</th>
+                                <th class="w-1/2">核心證據要求 (必須符合任一項)</th>
+		    <th class="w-1/12">血液培養</th>
+                                <th class="w-1/4">判定關鍵/備註</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>骨髓炎 (BJ-BONE)</td>
+                                <td>
+                                    標準1：從骨組織檢出微生物。<br>
+                                    標準2：經大體解剖或病理學檢查證實有 <span class="text-white bg-indigo-500 px-1 rounded font-semibold">骨髓炎證據</span>。<br>
+                                    標準3：至少有 <span class="text-white bg-indigo-500 px-1 rounded font-semibold">2 項症狀</span> (發燒 >38℃、腫脹、疼痛等)，且至少符合下列條件之一：<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;a. <span class="text-white bg-indigo-500 px-1 rounded font-semibold">血液培養陽性</span> 且 放射線影像學檢查發現感染證據。<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;b. 放射線影像學檢查發現感染證據。
+                                </td>
+                                <td>Y</td>
+                                <td>
+                                    心臟手術後伴隨骨髓炎的縱膈炎應通報為 SSI-MED。
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>椎間盤感染 (BJ-DISC)</td>
+                                <td>
+                                    標準1：從椎盤組織檢出微生物。<br>
+                                    標準2：經大體解剖或病理學檢查證實有 <span class="text-white bg-indigo-500 px-1 rounded font-semibold">椎間盤感染證據</span>。<br>
+                                    標準3：至少有 <span class="text-white bg-indigo-500 px-1 rounded font-semibold">1 項症狀</span> (發燒 >38℃、疼痛等)，且至少符合下列條件之一：<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;a. <span class="text-white bg-indigo-500 px-1 rounded font-semibold">血液培養陽性</span> 且 放射線影像學檢查發現感染證據。<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;b. 放射線影像學檢查發現感染證據。
+                                </td>
+		    <td>Y</td>
+                                <td> </td>
+                            </tr>
+                            <tr>
+                                <td>關節或滑囊感染 (BJ-JNT)</td>
+                                <td>
+                                    標準1：關節液或滑囊切片培養陽性。<br>
+                                    標準2：經大體解剖或病理學發現感染證據。<br>
+                                    標準3：至少有 <span class="text-white bg-indigo-500 px-1 rounded font-semibold">2 項症狀</span> (腫脹、疼痛、積液等)，且符合下列任 1 項條件：<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;a. 關節液 <span class="text-white bg-indigo-500 px-1 rounded font-semibold">WBC 增加</span>。<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;b. 革蘭氏染色發現微生物。<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;c. 放射線影像學檢查發現感染證據。<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;d. <span class="text-white bg-indigo-500 px-1 rounded font-semibold">血液培養陽性</span>。
+                                </td>
+		    <td>Y</td>
+                                <td>不適用於髖關節及膝關節置換後之手術部位感染。</td>
+                            </tr>
+                            <tr>
+                                <td>人工關節周邊感染 (BJ-PJI)</td>
+                                <td>標準1：從 <span class="text-white bg-indigo-500 px-1 rounded font-semibold">2 套</span> 人工關節周邊組織或體液檢驗出相符微生物。<br>
+			    標準2：產生與關節相通的竇道。<br>
+			   標準3：至少符合下列 <span class="text-white bg-indigo-500 px-1 rounded font-semibold">任3 項條件</span>：a. CRP>100mg/L 或 ESR>30mm/hr</span> 或 b. 關節液 WBC >10,000μL 或白血球酯酵素試紙 "++" 或 c. 關節液 PMN% >90% 或 d. 組織 ≥5 PMNs/HPF 或 e. 從單獨 1 套組織/體液檢出微生物。
+			</td>
+                                <td> </td>
+ 		    <td>專用於髖/膝關節置換後，通報為器官/腔室 SSI。</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="mb-10">
+                <h2 class="text-2xl font-semibold mb-4 text-indigo-700 border-b pb-2">二、中樞神經系統感染 (CNS-CENTRAL NERVOUS SYSTEM INFECTION)</h2>
+                <div class="table-responsive">
+                    <table class="w-full border-collapse bg-white shadow-md rounded-lg definition-table">
+                        <thead>
+                            <tr>
+                                <th class="w-1/6">感染部位/類型 (CODE)</th>
+                                <th class="w-1/2">核心證據要求 (必須符合任一項)</th>
+		    <th class="w-1/12">血液培養</th>
+                                <th class="w-1/4">判定關鍵/備註</th>
+                            </tr>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>腦膜炎或腦室炎 (CNS-MEN)</td>
+                                <td>
+                                    標準1：<span class="text-white bg-indigo-500 px-1 rounded font-semibold">CSF 培養檢出微生物</span>。<br>
+                                    標準2：至少有 <span class="text-white bg-indigo-500 px-1 rounded font-semibold">2 項症狀：</span>發燒>38℃或頭痛、腦膜症候、腦神經徵象等， 且符合下列任 1 項條件：<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;a. CSF 化膿性特徵 (WBC<5/mm、蛋白質>45/mm、sugar>80/mm等)。<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;b. CSF 革蘭氏染色陽性。<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;c. <span class="text-white bg-indigo-500 px-1 rounded font-semibold">血液培養陽性</span>。<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;d. 血清或尿液抗原試驗陽性。
+			標準3：≦ 1 歲至少有 <span class="text-white bg-indigo-500 px-1 rounded font-semibold">2 項症狀</span>：發燒>38℃(或低體溫<36℃、頭痛、呼吸暫停、心跳徐緩)、腦膜症候、腦神經徵象等，其餘同上
+                                </td>
+		    <td>Y</td>
+                                <td>若放置分流管 (shunt) 後 90 天內發生感染，應通報為 SSI-MEN。</td>
+                            </tr>
+                            <tr>
+                                <td>顱內感染 (CNS-IC)</td>
+                                <td>
+                                    標準1：從腦組織或硬腦膜檢出微生物。<br>
+                                    標準2：經大體解剖或病理學證實有 <span class="text-white bg-indigo-500 px-1 rounded font-semibold">膿瘍或感染證據</span>。<br>
+                                    標準3：至少有 <span class="text-white bg-indigo-500 px-1 rounded font-semibold">2 項症狀</span>頭痛、眩暈、發燒、局部神經徵象、意識改變， 且符合下列任 1 項條件：<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;a. 放射線影像學檢查發現感染證據。<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;b. 組織顯微鏡檢發現微生物。<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;c. IgM(+)或IgG抗體四倍升高。
+ 			標準4：≦ 1 歲至少有 <span class="text-white bg-indigo-500 px-1 rounded font-semibold">2 項症狀</span>發燒、體溫過低、呼吸暫停、心跳徐緩、局部神經徵象、意識改變(躁動不安、餵食差、嗜睡)， 且符合下列任 1 項條件：<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;a. 放射線影像學檢查發現感染證據。<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;b. 組織顯微鏡檢發現微生物。<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;c. IgM(+)或IgG抗體四倍升高。
+                                </td>
+		    <td>Y</td>
+                                <td>若MEN 及 IC 並存，非手術後， 通報為MEN；手術後，通報為 IC。<br>
+			若MEN 及 SA並存，通報為 SA。
+			</td>
+                            </tr>
+                            <tr>
+                                <td>未併發腦膜炎之脊髓膿瘍 (CNS-SA)</td>
+                                <td>
+                                    標準1：膿瘍檢體檢出微生物。<br>
+                                    標準2：經大體解剖或病理學發現膿瘍。<br>
+                                    標準3：至少有 <span class="text-white bg-indigo-500 px-1 rounded font-semibold">1 項症狀</span> (發燒、背痛或背部壓痛)，且至少符合下列條件之一：<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;a. <span class="text-white bg-indigo-500 px-1 rounded font-semibold">血液培養陽性</span> 且影像學證據。<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;b. 放射線影像學檢查發現感染證據。
+                                </td>
+		    <td>Y</td>
+                                <td>腦膜炎(MEN)及脊髓膿瘍(SA)並存，通報為 SA。</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="mb-10">
+                <h2 class="text-2xl font-semibold mb-4 text-indigo-700 border-b pb-2">三、心臟血管系統感染 (CVS-CARDIOVASCULAR SYSTEM INFECTION)</h2>
+                <div class="table-responsive">
+                    <table class="w-full border-collapse bg-white shadow-md rounded-lg definition-table">
+                        <thead>
+                            <tr>
+                                <th class="w-1/6">感染部位/類型 (CODE)</th>
+                                <th class="w-1/2">核心證據要求 (必須符合任一項)</th>
+		    <th class="w-1/12">血液培養</th>
+                                <th class="w-1/4">判定關鍵/備註</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>心肌炎或心包膜炎 (**CVS-CARD**)</td>
+                                <td>
+                                     標準1：心包膜組織或體液檢出微生物。<br>
+                                     標準2：至少有 <span class="text-white bg-indigo-500 px-1 rounded font-semibold">2 項症狀</span>發燒、胸痛、奇脈、心臟擴大，且符合下列任 1 項條件：<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;a. 心電圖異常。<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;b. 病理學證實心肌/心包膜炎。<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;c. 影像學顯示心包積液。<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;d. IgM(+)或IgG抗體四倍升高。
+                                </td>
+		    <td>Y</td>
+                                <td>需排除非感染性原因 (如心臟手術後或心肌梗塞後) 造成的心包炎。</td>
+                            </tr>
+                            <tr>
+                                <td>心內膜炎 (CVS-ENDO)</td>
+                                <td>
+                                   IWP為21日(當日+前10日+後10日，該次住院不會有RIT)。<br>
+		      標準1、2：心臟膿瘍或心臟、心臟節律器、去顫器的贅生物培養陽性。<br>
+                                   標準3：經病理學證實感染。<br>
+                                   標準4：符合 <span class="text-white bg-indigo-500 px-1 rounded font-semibold">臨床(抗生素使用理由為治療心內膜炎)或確定診斷(超音波(cardiac 
+vegetation)</span> (包含至少 2 套 B/C 檢出典型微生物，如：viridans group streptococci , Streptococcus bovis , Haemophilus spp., Actinobacillus actinomycetemcomitans, Cardiobacterium hominis, Eikenella corrodens, Kingella spp., Staphylococcus 
+aureus)。
+                                </td>
+		    <td>Y</td>
+                                <td>
+                                    血液培養：是(核心依據，需至少 2 套)<br>
+                                    LCBI 轉報：若 B/C 檢出的微生物與心內膜炎不相符，應評估通報為原發性血流感染 (LCBI)。
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>動脈或靜脈感染 (CVS-VASC)</td>
+                                <td>
+                                   標準1：血管檢體培養陽性。<br>
+                                   標準2：經大體解剖或病理學發現感染。<br>
+                                    標準3：血管病灶處有膿液。<br>
+                                   標準4：導管尖端培養 ≧15 CFU 且有症狀。
+                                </td>
+		    <td>N</td>
+                                <td>
+                                    若 B/C 相同微生物且符合 LCBI 判定標準，則通報為 LCBI。
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>縱膈炎 (CVS-MED)</td>
+                                <td>
+                                    標準1：縱膈組織或體液檢出微生物。<br>
+                                    標準2：經大體解剖或病理學證實縱膈炎。<br>
+                                    標準3：至少有 <span class="text-white bg-indigo-500 px-1 rounded font-semibold">1 項症狀</span>發燒、胸痛、胸骨鬆動且任一：a. 縱膈處有膿性引流液或 b. 影像學顯示縱膈腔變寬。
+			標準4：≦ 1 歲至少有 <span class="text-white bg-indigo-500 px-1 rounded font-semibold">1 項症狀</span>發燒、低體溫、呼吸暫停、心跳徐緩、胸骨鬆動，<br>且任一：a. 縱膈處有膿性引流液或 b. 影像學顯示縱膈腔變寬。
+                                </td>
+		    <td> </td>
+                                <td>心臟手術後的縱膈炎收案為SSI-MED。</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+           <div class="mb-10">
+                <h2 class="text-2xl font-semibold mb-4 text-indigo-700 border-b pb-2">四、眼耳鼻喉或嘴部之感染</h2>
+                <div class="table-responsive">
+                    <table class="w-full border-collapse bg-white shadow-md rounded-lg definition-table">
+                        <thead>
+                            <tr>
+                                <th class="w-1/6">感染部位/類型 (CODE)</th>
+                                <th class="w-1/2">核心證據要求 (必須符合任一項)</th>
+		    <th class="w-1/12">血液培養</th>
+                                <th class="w-1/4">判定關鍵/備註</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+		<tr>
+                                <td>結膜炎 (EENT-CONJ)</td>
+                                <td>
+                                     標準1：從結膜刮取物或膿性滲出液檢出微生物。<br>
+                                    標準2：結膜或眼睛周圍有疼痛/發紅，且符合任一：a. 革蘭氏染色有白血球/微生物 或 b. 膿性滲出液 或 c. 顯微鏡檢發現多核型巨細胞 或 d. 特異性抗體效價達診斷意義。
+                                </td>
+                                <td>否</td>
+                                <td>排除化學性、病毒性結膜炎。</td>
+                            </tr>
+                            <tr>
+                                <td>眼部感染 (EENT-EYE)</td>
+                                <td>
+                                    標準1：從前房水、後房水或玻璃體液檢出微生物。<br>
+                                    標準2：沒有其他原因下，至少有<span class="text-white bg-indigo-500 px-1 rounded font-semibold">任二</span>症狀(眼睛疼痛、視力模糊、前房積膿），且醫師2天內開始使用抗生素治療。
+                                </td>
+                                <td>否</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td>耳部及乳突感染 (EENT-EAR)</td>
+                                <td>
+                                    外耳炎：<span class="text-white bg-indigo-500 px-1 rounded font-semibold">任一</span>症狀(發燒、疼痛、發紅、耳道膿性分泌物且革蘭氏染色有微生物，或膿性滲液檢出微生物。<br>
+                                    中耳炎：<span class="text-white bg-indigo-500 px-1 rounded font-semibold">任二</span>症狀 (發燒、疼痛、發炎、耳膜內縮/積液、鼓膜移動性降低等)，或侵入性處置取得之中耳積液檢出微生物。<br>
+			內耳炎：醫師診斷或或侵入性處置取得之內耳積液檢出微生物。<br>
+                                    乳突炎：<span class="text-white bg-indigo-500 px-1 rounded font-semibold">任二</span>症狀(燒、疼痛/壓痛、耳下腫脹、發紅、喉痛、臉部麻痺)且符合任一條件 (革蘭氏染色有微生物、影像學證據/臨床支持)，或組織/體液檢出微生物。
+                                </td>
+                                <td>否</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>口腔感染 (EENT-ORAL)</td>
+                                <td>
+                                   標準1：膿瘍或膿液檢體檢出微生物。<br>
+                                   標準2：經侵入性處置/大體解剖/病理學發現膿瘍或感染證據。<br>
+                                    標準3：<span class="text-white bg-indigo-500 px-1 rounded font-semibold">任一</span>症狀 (潰瘍、白色斑塊等)，且<span class="text-white bg-indigo-500 px-1 rounded font-semibold">任一</span>微生物條件 (病毒/真菌檢出、多核型巨細胞、 IgM(+)或IgG抗體四倍升高、醫師2天內開始抗生素治療)。
+                                </td>
+                                <td>否</td>
+                                <td>醫療照護相關之原發性(復發的泡疹病毒不可收案)口腔單純疱疹病毒HSV感染。</td>
+                            </tr>
+                            <tr>
+                                <td>竇炎 (EENT-SINU)</td>
+                                <td>
+                                    標準1：竇腔液體或組織檢出微生物。<br>
+                                    標準2：<span class="text-white bg-indigo-500 px-1 rounded font-semibold">任一</span>症狀 (發燒、疼痛/壓痛、頭痛、膿性滲液、鼻塞)，且影像學檢查顯示竇炎。
+                                </td>
+                                <td>否</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td>上呼吸道感染 (EENT-UR)</td>
+                                <td>
+                                    標準1：<span class="text-white bg-indigo-500 px-1 rounded font-semibold">任二</span>症狀(發燒、咽部發紅、喉痛、咳嗽、沙啞、喉部膿性滲出液)<br>且任一項條件 (檢體檢出微生物、IgM(+)或IgG抗體四倍升高、醫師診斷)。<br>
+                                    標準2：經大體解剖/病理學或影像學檢查顯示膿瘍。<br>
+                                   標準3： 嬰兒≦ 1 歲至少有<span class="text-white bg-indigo-500 px-1 rounded font-semibold">任二</span>症狀 (發燒、低體溫、呼吸中止、心跳徐緩、鼻部有分泌物、喉部有膿性滲出物等)，且<span class="text-white bg-indigo-500 px-1 rounded font-semibold">任一</span>微生物條件  (同成人)。
+                                </td>
+                                <td>否</td>
+                                <td> </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="gi_detail" class="tab-content bg-white p-6 shadow-xl rounded-lg mb-8 ring-1 ring-gray-100">
+            <div class="mb-10">
+                <h2 class="text-2xl font-semibold mb-4 text-indigo-700 border-b pb-2">五：腸胃系統感染 (GI)</h2>
+                <div class="table-responsive">
+                    <table class="w-full border-collapse bg-white shadow-md rounded-lg definition-table">
+                        <thead>
+                            <tr>
+                                <th class="w-1/6">感染部位/類型 (CODE)</th>
+                                <th class="w-1/2">核心證據要求 (必須符合任一項)</th>
+		    <th class="w-1/12">血液培養</th>
+                                <th class="w-1/4">判定關鍵/備註</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>困難梭狀芽孢桿菌感染 (GI-CDI)</td>
+                                <td>
+                                    標準1：非固體化糞便檢查顯示產毒性困難梭狀芽孢桿菌陽性。<br>
+                                    標準2：經手術/內鏡檢查或病理學檢查發現有偽膜性結腸炎證據。
+                                </td>
+                                <td>否</td>
+                                <td>同時有其他病原菌，需同時通報GE 或 GIT。感染日期依糞便檢體採集日期。</td>
+                            </tr>
+                            <tr>
+                                <td>腸胃炎 (GI-GE)</td>
+                                <td>
+                                    標準1：急性腹瀉發作 (水便超過 <span class="text-white bg-indigo-500 px-1 rounded font-semibold">12 小時</span>)，且排除非感染性原因(檢查、非抗生素藥物、慢性病惡化、壓力等)引起。<br>
+                                   標準2：<span class="text-white bg-indigo-500 px-1 rounded font-semibold">任二</span>症狀(發燒、噁心、嘔吐、疼痛/壓痛、頭痛等)，且<span class="text-white bg-indigo-500 px-1 rounded font-semibold">任一</span> 微生物條件(糞便/肛門拭子檢出腸道病原體、顯微鏡檢查有腸道病原體、特異性抗體效價達診斷意義)。
+                                </td>
+                                <td>否</td>
+                                <td>須排除CDI。若同時符合GIT，通報GIT。</td>
+                            </tr>
+                            <tr>
+                                <td>胃腸道感染 (GI-GIT)</td>
+                                <td>
+                                   標準1：經大體解剖/病理學檢查病人腸胃道，發現有膿瘍或其他感染證據。<br>
+                                   標準2：<span class="text-white bg-indigo-500 px-1 rounded font-semibold">任二</span>症狀(發燒、噁心、嘔吐、疼痛/壓痛、食慾不振、吞嚥困難等)，且 <span class="text-white bg-indigo-500 px-1 rounded font-semibold">任一</span> 條件 (組織/滲出液檢出微生物、組織/滲出液革蘭氏染色有微生物/真菌/多核型巨細胞、B/C檢出黏膜屏障損傷微生物 + 影像學證據/臨床支持)。
+                                </td>
+                                <td>是</td>
+                                <td>排除：GE、闌尾炎和 CDI。</td>
+                            </tr>
+                            <tr>
+                                <td>腹腔內感染 (GI-IAB)</td>
+                                <td>
+                                    標準1：從膿瘍或腹腔內之膿液檢出微生物。<br>
+                                   標準2：<span class="text-white bg-indigo-500 px-1 rounded font-semibold">任一 </span>症狀 (大體解剖、病理學發現膿瘍、感染證據)，且 B/C 檢出黏膜屏障損傷微生物。<br>
+                                   標準3：<span class="text-white bg-indigo-500 px-1 rounded font-semibold">任二</span>症狀 (發燒、噁心、腹痛、黃疸(bil >2)等)，且 <span class="text-white bg-indigo-500 px-1 rounded font-semibold">任一 </span> 微生物條件(組織/滲出液檢出微生物、B/C檢出黏膜屏障損傷微生物+ 影像學證據/臨床支持)。
+                                </td>
+                                <td>是</td>
+                                <td>排除非感染性胰臟炎。</td>
+                            </tr>
+                            <tr>
+                                <td>壞死性腸炎 (GI-NEC)，僅適用嬰兒(≦ 1 歲)</td>
+                                <td>
+                                   標準1：<span class="text-white bg-indigo-500 px-1 rounded font-semibold">任一 </span>症狀 (吸出膽汁，NG吸出不算、嘔吐、腹脹、糞便潛血/血便)，且<span class="text-white bg-indigo-500 px-1 rounded font-semibold">任一 </span>影像學結果(腸氣囊腫Pneumatosis intestinalis、肝門靜脈積氣體、肝內膽管積氣Portal 
+venous gas、Hepatobiliary gas、腹腔積氣Pneumoperitoneum)或影像學結果不明顯，但抗生素使用理由治療NEC。<br>
+                                   標準3：手術證實<span class="text-white bg-indigo-500 px-1 rounded font-semibold">任二</span>廣泛腸壞死(大於 2cm)、腸氣囊腫(不論是否腸穿孔)。
+                                </td>
+                                <td> </td>
+                                <td> </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <div id="LRI_detail" class="tab-content bg-white p-6 shadow-xl rounded-lg mb-8 ring-1 ring-gray-100">
+             <div class="mb-10">
+                <h2 class="text-2xl font-semibold mb-4 text-indigo-700 border-b pb-2">六：肺炎以外之下呼吸道感染 (LRI)</h2>
+                <div class="table-responsive">
+                    <table class="w-full border-collapse bg-white shadow-md rounded-lg definition-table">
+                        <thead>
+                            <tr>
+                                <th class="w-1/6">感染部位/類型 (CODE)</th>
+                                <th class="w-1/2">核心證據要求 (必須符合任一項)</th>
+		    <th class="w-1/12">血液培養</th>
+                                <th class="w-1/4">判定關鍵/備註</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>肺部-下呼吸道其他感染 (LUNG-Other infection of the lower respiratory tract)</td>
+                                <td>
+                                     標準1：肺部組織或經胸腔穿刺術或放置胸管時取得之肋膜液檢體(不可為經留置胸管取得的肋膜液)檢體檢出微生物。<br>
+                                     標準2：經大體解剖/病理學檢查發現有膿瘍或其他感染證據。<br>
+                                     標準3：影像學結果有膿瘍或感染證據，或影像學結果不明顯，但抗生素使用理由治療。
+                                </td>
+                                <td>否</td>
+                                <td></td>
+                            </tr>
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+       
+        <div id="sst_detail" class="tab-content bg-white p-6 shadow-xl rounded-lg mb-8 ring-1 ring-gray-100">
+            <h2 class="text-2xl font-semibold mb-4 text-indigo-700 border-b pb-2">七、生殖系統感染 (REPR-REPRODUCTIVE SYSTEM INFECTION)</h2>
+                <div class="table-responsive">
+                    <table class="w-full border-collapse bg-white shadow-md rounded-lg definition-table">
+                        <thead>
+                            <tr>
+                                <th class="w-1/6">感染部位/類型 (CODE)</th>
+                                <th class="w-1/2">核心證據要求 (必須符合任一項)</th>
+		    <th class="w-1/12">血液培養</th>
+                                <th class="w-1/4">判定關鍵/備註</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>子宮內膜炎 (REPR-EMET)</td>
+                                <td>
+                                    標準1：從子宮內膜組織檢體經培養檢出微生物。<br>
+                                    標準2：經大體解剖/病理學檢查發現有子宮內膜炎的證據。<br>
+                                    標準3：至少有<span class="text-white bg-indigo-500 px-1 rounded font-semibold">任二</span>症狀 (如發燒、子宮壓痛、產後/手術後陰道惡臭分泌物、下腹部疼痛)，且經臨床診斷或治療支持。
+                                </td>
+                                <td>否</td>
+                                <td>此部位感染若發生在手術後 30 天內，應通報為手術部位感染。</td>
+                            </tr>
+		
+		<tr>
+                                <td>會陰切開感染 (EPR-EPIS)</td>
+                                <td>
+                                    陰道分娩病人會陰切開部位有膿性引流或膿瘍。。
+                                </td>
+                                <td>否</td>
+                                <td>陰切開術不算手術部位。</td>
+                            </tr>
+                            
+		<tr>
+                                <td>深層骨盆腔組織感染 (REPR-OREP)</td>
+                                <td>
+                                    標準1：從深層骨盆腔(包括副睪、睪丸、前列腺、陰道、卵巢、子宮、絨毛膜羊膜)檢出微生物。<br>
+                                    標準2：經大體解剖或病理學發現膿瘍或其他感染證據。<br>
+                                    標準3：至少有1項深層骨盆腔疑似感染，且 <span class="text-white bg-indigo-500 px-1 rounded font-semibold">2 項</span>症狀(發燒、噁心、嘔吐、子宮或腹部疼痛或壓痛、排尿困難) ，<br>且a.B/C檢出微生物 或 b. 醫師2天內給予抗生素治療。
+                                </td>
+                                <td>Y</td>
+                                <td></td>
+                            </tr>
+		<tr>
+                                <td>陰道穹隆感染 (REPR-VCUF)</td>
+                                <td>
+                                    標準1：從陰道穹隆或鄰近組織檢體經培養檢出微生物。<br>
+                                    標準2：經大體解剖/病理學檢查發現陰道穹隆處有感染或膿瘍證據。<br>
+                                    標準3：至少有<span class="text-white bg-indigo-500 px-1 rounded font-semibold">2 項</span>症狀 (如發燒 、骨盆腔或腹部疼痛、陰道分泌物有異味)，且影像學/臨床診斷支持。
+                                </td>
+                                <td>否</td>
+                                <td>此部位感染若發生在手術後 30 天內，應通報為手術部位感染。</td>
+                            </tr>
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+
+        <div id="sst_detail" class="tab-content bg-white p-6 shadow-xl rounded-lg mb-8 ring-1 ring-gray-100">
+            <h2 class="text-2xl font-semibold mb-4 text-indigo-700 border-b pb-2">八、皮膚及軟組織感染 (SST-SOFT TISSUE INFECTION)</h2>
+                <div class="table-responsive">
+                    <table class="w-full border-collapse bg-white shadow-md rounded-lg definition-table">
+                        <thead>
+                            <tr>
+                                <th class="w-1/6">感染部位/類型 (CODE)</th>
+                                <th class="w-1/2">核心證據要求 (必須符合任一項)</th>
+		    <th class="w-1/12">血液培養</th>
+                                <th class="w-1/4">判定關鍵/備註</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>乳房膿瘍或乳腺炎 (SST-BRST)</td>
+                                <td>
+                                  標準1：從經侵入性處置取得的乳房組織或體液檢出微生物。<br>
+                                  標準2：經大體解剖/病理學檢查發現有乳房膿瘍或其他感染證據。<br>
+                                  標準3：有發燒及乳房局部發炎，且醫師在病程發作或症狀惡化的 2 天內開始使用抗生素治療。
+                                </td>
+                                <td>否</td>
+                                <td>乳房手術後感染若影響範圍為筋膜/肌肉層，應通報為深部切口 SSI。標準3不可用於 SSI 收案。</td>
+                            </tr>
+                            <tr>
+                                <td>燒傷感染 (SST-BURN)</td>
+                                <td>
+                                   須符合下列兩項：<br>
+                                   標準1：燒傷傷口的外觀或特性改變（如焦痂急速剝離、顏色變棕/變黑或急劇的失色）。<br>
+                                   標準2：基於臨床診斷或治療的目的，從燒傷傷口組織或血液檢體檢出微生物。
+                                </td>
+                                <td> </td>
+                                <td> </td>
+                            </tr>
+                            <tr>
+                                <td>新生兒包皮環割感染 (SST-CIRC)，僅適用新生兒(≦ 30天)</td>
+                                <td>
+                                   至少符合下列標準之一：<br>
+                                    標準1：從環割部位引流液或組織檢出微生物。<br>
+                                    標準2：環割部位出現膿性引流液。<br>
+                                    標準3：環割部位有<span class="text-white bg-indigo-500 px-1 rounded font-semibold">任 2 項</span>局部感染症狀（如紅、腫、壓痛），且經醫師診斷或給予抗生素治療。
+                                </td>
+                                <td>否</td>
+                                <td>此部位感染若發生在手術後 30 天內，通常視為表淺切口 SSI。</td>
+                            </tr>
+                            <tr>
+                                <td>壓瘡感染 (SST-DECU)</td>
+                                <td>
+                                    <span class="text-white bg-indigo-500 px-1 rounded font-semibold">任 2 項</span>局部感染症狀（如紅、腫、壓痛），從壓瘡潰瘍部位組織或膿液檢出微生物。<br>
+                                  </td>
+                                <td>否</td>
+                                <td> </td>
+                            </tr>
+                            <tr>
+                                <td>皮膚感染 (SST-SKIN)</td>
+                                <td>
+                                    皮膚病灶有 <span class="text-white bg-indigo-500 px-1 rounded font-semibold">任 1 項</span>局部感染症狀（膿性引流液、膿皰、水泡、癤 ( 痤瘡除外 )。<br>                                    
+                                </td>
+                                <td>否</td>
+                                <td>此處專指皮膚感染，不包含已單獨列出的次部位，如BURN, DECU,ST。</td>
+                            </tr>
+                            <tr>
+                                <td>軟組織感染 (SST-ST)</td>
+                                <td>
+                                  壞死括肌肉和筋膜，例如壞死性筋膜炎 (necrotizing fasciitis)、感染性壞疽 (infectious gangrene)、壞死性蜂窩組織炎 (necrotizing cellulitis)、感染性肌炎 (infectious myositis)、淋巴腺炎 (lymphadenitis)、淋巴管炎 (lymphangitis) 或
+腮腺炎 (parotitis)，不包括褥瘡潰瘍和燒傷<br>
+		     標準1：病灶檢體 (表皮拭子不算) 檢出微生物。<br>
+                                  標準2：病灶處具有膿性引流物。<br>
+                                  標準3：經大體解剖/病理學檢查發現有膿瘍或其他感染證據。
+                                </td>
+                                <td>否</td>
+                                <td>若符合DECU、BURN、深層骨盆腔 (OREP)、VASC等其他部位優先收該部位。
+                            </tr>
+                            <tr>
+                                <td>臍炎 (SST-UMB)，僅適用新生兒(≦ 30天)</td>
+                                <td>
+                                    標準1：臍部發紅或引流液 且有 <span class="text-white bg-indigo-500 px-1 rounded font-semibold">任 1 項</span>a. 病灶檢體培養陽性 或 b. <span class="text-white bg-indigo-500 px-1 rounded font-semibold">血液培養陽性</span>)。<br>
+                                    標準2：臍部發紅且有化膿情形。
+                                </td>
+                                <td>Y</td>
+                                    若病人符合 LCBI 判定標準，則通報為 LCBI。
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+        <div id="sst_detail" class="tab-content bg-white p-6 shadow-xl rounded-lg mb-8 ring-1 ring-gray-100">
+            <h2 class="text-2xl font-semibold mb-4 text-indigo-700 border-b pb-2">九、泌尿系統感染 (USI – Urinary System Infection)</h2>
+                <p class="text-gray-600">包括腎臟、輸尿管、膀胱、尿道、後腹膜周圍組織或腎周圍組織</p>
+            <div class="table-responsive">
+                    <table class="w-full border-collapse bg-white shadow-md rounded-lg definition-table">
+                        <thead>
+                            <tr>
+                                <th class="w-1/6">感染部位/類型 (CODE)</th>
+                                <th class="w-1/2">核心證據要求 (必須符合任一項)</th>
+		    <th class="w-1/12">血液培養</th>
+                                <th class="w-1/4">判定關鍵/備註</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>泌尿系統感染 (USI)</td>
+                                <td>
+                                    標準1：上述組織或積液(不含尿液)檢出微生物。<br>
+                                    標準2：經大體解剖/病理學檢查發現有膿瘍或其他感染證據。<br>
+                                    標準3：至少有<span class="text-white bg-indigo-500 px-1 rounded font-semibold">1 項</span>症狀(發燒、局部疼痛或壓痛；≦1歲者發燒、低體溫、呼吸中止、心跳徐緩、嗜睡、嘔吐)，<br>且a.B/C檢出微生物 或 b. 膿性引流物，<br>且影像學或臨床診斷支持(影像學疑似，醫師2天內給予抗生素治療)。
+                                </td>
+                                <td>否</td>
+                                <td></td>
+                            </tr>
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+
+        <div id="network_map" class="tab-content bg-white p-6 shadow-xl rounded-lg mb-8 ring-1 ring-gray-100">
+            <h2 class="text-2xl font-bold text-red-600 mb-6 border-b pb-3"> 感染判定邏輯關係圖</h2>
+            <div class="p-6 bg-white rounded-lg shadow-md mb-6">
+    <h2 class="text-xl font-semibold text-gray-800 mb-4 border-b pb-2">感染判定邏輯關係圖 (核心流程)</h2>
+    <img src="123.png" alt="HAI 感染判定邏輯關係圖" class="w-full h-auto rounded-lg border border-gray-200">
+</div>
+        </div>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            // --- 1. Tab Switching Logic ---
+            tabButtons.forEach(button => {
+                const targetId = button.getAttribute('data-tab');
+                const targetContent = document.getElementById(targetId);
+
+                button.addEventListener('click', (event) => {
+                    event.preventDefault(); 
+                    
+                    // 1. 移除所有按鈕和內容的 active 狀態
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+
+                    // 2. 激活被點擊的按鈕
+                    button.classList.add('active');
+
+                    // 3. 顯示對應的內容區塊
+                    if (targetContent) {
+                        targetContent.classList.add('active');
+                        
+                        // 滾動到內容區塊的頂部 (提升用戶體驗)
+                        const headerHeight = document.querySelector('header')?.offsetHeight || 70;
+                        window.scrollTo({
+                            top: targetContent.offsetTop - headerHeight - 10,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // --- 2. 確保初始內容顯示 (二次保險) ---
+            // 由於 HTML 中已預先設定 time_attribution 的 active 類別，這裡只是確保狀態同步。
+            const initialActiveContent = document.querySelector('.tab-content.active');
+            if (!initialActiveContent && tabContents.length > 0) {
+                // 如果 HTML 設定意外失敗，手動激活第一個內容
+                tabButtons[0].classList.add('active');
+                tabContents[0].classList.add('active');
+            }
+
+
+            // --- 3. Microbe Filter Script (從原檔案片段中還原) ---
+            const microbeFilter = document.getElementById('microbe-filter');
+            const exclusionRows = document.querySelectorAll('#microbe-exclusion-list tr[data-category]');
+            const matchingSection = document.getElementById('microbe-matching-section');
+            
+            if (microbeFilter) {
+                // 初始狀態：顯示所有行
+                exclusionRows.forEach(row => row.style.display = '');
+
+                microbeFilter.addEventListener('change', (event) => {
+                    const selectedCategory = event.target.value;
+                    
+                    // 隱藏/顯示排除清單的行
+                    exclusionRows.forEach(row => {
+                        const rowCategory = row.getAttribute('data-category');
+                        if (selectedCategory === 'all' || rowCategory === selectedCategory) {
+                            row.style.display = '';
+                        } else {
+                            row.style.display = 'none';
+                        }
+                    });
+                    
+                    // 隱藏/顯示匹配原則區塊
+                    if (matchingSection) {
+                        if (selectedCategory === 'all') {
+                            matchingSection.style.display = 'block';
+                        } else {
+                            matchingSection.style.display = 'none';
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>
